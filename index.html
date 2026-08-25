@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PDU Billing System</title>
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         :root { --primary-color: #2c3e50; --accent-color: #e67e22; }
         body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 20px; background-color: #f0f2f5; color: #333; }
@@ -65,7 +66,7 @@
 
 <div class="no-print-zone">
     <button class="btn btn-search" onclick="toggleSearch()">🔍 Search History</button>
-    <button class="btn btn-main" onclick="processInvoice()">💾 Save & Sync Cloud</button>
+    <button class="btn btn-main" onclick="processInvoice()">💾 Save & Download JPG</button>
     <button class="btn btn-wa" onclick="shareWhatsApp()">📱 WhatsApp</button>
     <button class="btn" style="background:#95a5a6" onclick="location.reload()">🔄 New Bill</button>
 </div>
@@ -76,7 +77,7 @@
     <div id="searchRes" style="margin-top:20px; max-height: 300px; overflow-y: auto;"></div>
 </div>
 
-<div class="invoice-container">
+<div class="invoice-container" id="invoiceCard">
     <div class="header">
         <div class="lab-brand">
             <h1>PATEL DIAGNOSTIC UDAIPUR</h1>
@@ -91,7 +92,7 @@
 
     <form id="billingForm">
         <div class="patient-grid">
-            <div class="field"><label>Patient Name*:</label><input type="text" id="name" oninput="updateFileName()" required></div>
+            <div class="field"><label>Patient Name*:</label><input type="text" id="name" required></div>
             <div class="field">
                 <label>Age/Sex*:</label>
                 <input type="text" id="age" style="width: 45px;" placeholder="Age" required>
@@ -188,13 +189,6 @@
         document.getElementById('dueTotal').innerText = (sub - d - p).toFixed(2);
     }
 
-    function updateFileName() {
-        const pName = document.getElementById('name').value.trim() || "Guest";
-        const dateStr = new Date().toISOString().split('T')[0]; // Format: YYYY-MM-DD
-        // Setting document.title instructs modern browsers to name the downloaded PDF file accordingly
-        document.title = `${pName} - ${currentActiveID} (${dateStr})`;
-    }
-
     function generateInvoiceID(manualID = null) {
         if(manualID) { currentActiveID = manualID; } 
         else {
@@ -204,7 +198,6 @@
         }
         document.getElementById('inv-id').innerText = currentActiveID;
         JsBarcode("#barcode", currentActiveID, { format: "CODE128", width: 1.8, height: 40, displayValue: false, margin: 0 });
-        updateFileName();
     }
 
     function updateClock(manualTime = null) {
@@ -237,7 +230,7 @@
         if(!form.checkValidity()) { form.reportValidity(); return; }
 
         const btn = document.querySelector('.btn-main');
-        btn.innerText = "Saving...";
+        btn.innerText = "Processing JPG...";
         btn.disabled = true;
 
         const tests = [];
@@ -266,22 +259,31 @@
         localStorage.setItem('pdu_final_sync_db', JSON.stringify(db));
         localStorage.setItem('last_pdu_serial', currentActiveID.replace("PDU", ""));
 
+        // Sync with Google Sheets (No-cors mode)
         fetch(G_SCRIPT_URL, {
             method: "POST",
             mode: "no-cors", 
             headers: { "Content-Type": "text/plain" },
             body: JSON.stringify(record)
-        })
-        .then(() => {
-            updateFileName(); // Ensure PDF filename matches patient name & current date
-            window.print();
-            setTimeout(() => { location.reload(); }, 1000);
-        })
-        .catch(err => {
-            console.error("Sync Error", err);
-            alert("Saved locally, but Google Sheet Sync Failed. Check internet.");
-            updateFileName();
-            window.print();
+        }).catch(err => console.error("Sync Error", err));
+
+        // Generate High-Quality JPG Image using html2canvas
+        const card = document.getElementById('invoiceCard');
+        html2canvas(card, { scale: 2, useCORS: true }).then(canvas => {
+            const link = document.createElement('a');
+            const pName = (document.getElementById('name').value.trim() || "Guest");
+            const dateStr = new Date().toISOString().split('T')[0];
+            
+            link.download = `${pName} - ${currentActiveID} (${dateStr}).jpg`;
+            link.href = canvas.toDataURL('image/jpeg', 0.95);
+            link.click();
+
+            setTimeout(() => { location.reload(); }, 1200);
+        }).catch(err => {
+            console.error("Image Generation Error", err);
+            alert("Saved to cloud/history, but image download failed. Please try again.");
+            btn.innerText = "💾 Save & Download JPG";
+            btn.disabled = false;
         });
     }
 
