@@ -3,310 +3,657 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDU Billing System</title>
-    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <title>Reception Billing Counter - Patel Diagnostic Udaipur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        :root { --primary-color: #2c3e50; --accent-color: #e67e22; }
-        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 20px; background-color: #f0f2f5; color: #333; }
-        
-        .invoice-container { 
-            width: 210mm; height: 148.5mm; background: #fff; margin: 0 auto; 
-            padding: 30px; box-sizing: border-box; position: relative;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 1px solid #ddd;
+        :root {
+            --primary: #0b4ea2;
+            --primary-light: #e8f4fd;
+            --accent: #d71920;
+            --bg-light: #f4f7fb;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
         }
 
-        .header { display: flex; justify-content: space-between; border-bottom: 3px solid var(--primary-color); padding-bottom: 10px; }
-        .lab-brand h1 { margin: 0; font-size: 26px; color: var(--primary-color); font-weight: 800; }
-        .lab-brand p { margin: 2px 0; font-size: 12px; line-height: 1.4; }
-        
-        .barcode-box { text-align: right; }
-        #barcode { width: 140px; height: 45px; margin-top: 5px; }
-        .inv-text { font-size: 15px; font-weight: bold; color: var(--accent-color); }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Outfit', sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-main); padding: 20px; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
 
-        .patient-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; }
-        .field { display: flex; border-bottom: 1px solid #eee; padding: 5px 0; }
-        .field label { font-weight: 600; width: 110px; font-size: 13px; color: #555; }
-        .field input, .field select { border: none; outline: none; font-size: 13px; flex: 1; background: transparent; color: #000; }
+        /* A5 Landscape (Upper Half of A4) transitioning to full A4 smoothly */
+        .invoice-sheet {
+            background: white;
+            width: 210mm; /* A4 Width */
+            min-height: 148.5mm; /* A5 Height (Half of A4) */
+            padding: 10mm 15mm;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
 
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        th { text-align: left; padding: 10px; background: #f8f9fa; font-size: 12px; border-bottom: 2px solid #333; text-transform: uppercase; }
-        td { padding: 8px 10px; border-bottom: 1px solid #f1f1f1; position: relative; }
-        
-        .test-input-group { display: flex; gap: 5px; width: 100%; }
-        .test-search { flex: 1; border: 1px solid #eee; padding: 5px; border-radius: 4px; font-size: 13px; width: 100%; }
-        .manual-test-input { flex: 1; border: 1px solid var(--accent-color); padding: 5px; border-radius: 4px; font-size: 13px; display: none; }
-        
-        .price-display { border: none; background: transparent; width: 100%; font-weight: bold; font-size: 14px; text-align: right; }
+        /* Top Header Area with Original Logo */
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
 
-        .summary-wrapper { display: flex; justify-content: flex-end; margin-top: 15px; }
-        .summary-table { width: 300px; }
-        .sum-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; font-size: 13px; }
-        .grand-total { border-top: 2px solid var(--primary-color); margin-top: 5px; padding-top: 8px; font-weight: bold; font-size: 18px; color: #000; }
+        .lab-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
 
-        .no-print-zone { width: 210mm; margin: 0 auto 15px; display: flex; gap: 10px; justify-content: center; }
-        .btn { padding: 10px 18px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; color: white; }
-        .btn-main { background: #2c3e50; }
-        .btn-wa { background: #25d366; }
-        .btn-search { background: #f39c12; }
-        .btn-remove { background: #e74c3c; border:none; color:white; padding: 2px 6px; border-radius: 3px; position: absolute; right: -35px; cursor: pointer; }
-        
-        .search-panel { width: 210mm; margin: 0 auto 15px; background: white; padding: 20px; border-radius: 8px; display: none; border: 1px solid #ddd; }
-        
+        .lab-logo-wrap {
+            width: 130px;
+            flex-shrink: 0;
+        }
+
+        .lab-brand p {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 3px;
+            line-height: 1.4;
+        }
+
+        .invoice-meta {
+            text-align: right;
+        }
+
+        .invoice-meta h2 {
+            font-size: 16px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .invoice-meta p {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        /* Patient Details Inputs Box */
+        .patient-box {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            background: var(--bg-light);
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .patient-box div label {
+            color: var(--primary);
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .patient-box input {
+            width: 100%;
+            padding: 4px 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            outline: none;
+            background: white;
+            color: var(--text-main);
+        }
+
+        .patient-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary-light);
+        }
+
+        /* Reception Test Selector Search Bar */
+        .counter-search-box {
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .counter-search-box input {
+            width: 100%;
+            padding: 8px 15px 8px 35px;
+            border: 1.5px solid var(--primary);
+            border-radius: 6px;
+            font-size: 12.5px;
+            outline: none;
+            background: #fff;
+        }
+
+        .counter-search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 13px;
+        }
+
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            max-height: 180px;
+            overflow-y: auto;
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 0 0 6px 6px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            z-index: 100;
+            display: none;
+        }
+
+        .suggestion-item {
+            padding: 8px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .suggestion-item:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        /* Test Items Table with Discount Column */
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11.5px;
+        }
+
+        .invoice-table th, .invoice-table td {
+            padding: 6px 8px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .invoice-table th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .invoice-table th:nth-child(3), .invoice-table td:nth-child(3),
+        .invoice-table th:nth-child(4), .invoice-table td:nth-child(4),
+        .invoice-table th:nth-child(5), .invoice-table td:nth-child(5) {
+            text-align: right;
+        }
+
+        .discount-input {
+            width: 65px; 
+            padding: 2px 4px; 
+            border: 1px solid #cbd5e1; 
+            border-radius: 4px; 
+            font-size: 11.5px;
+            text-align: right;
+        }
+
+        .table-container {
+            flex-grow: 1; /* Allows table to stretch if content is small */
+            margin-bottom: 12px;
+        }
+
+        .btn-delete-row {
+            color: #ef4444;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            padding: 2px;
+        }
+
+        /* Totals & Grand Summary Section */
+        .invoice-summary-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-top: 2px solid #e2e8f0;
+            padding-top: 10px;
+        }
+
+        .counter-notes {
+            font-size: 11px;
+            color: var(--text-muted);
+            max-width: 300px;
+            line-height: 1.4;
+            background: #f8fafc;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .totals-box {
+            width: 250px;
+            font-size: 12.5px;
+        }
+
+        .totals-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+
+        .totals-row.grand-total {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--accent);
+            border-top: 1px solid #cbd5e1;
+            padding-top: 6px;
+            margin-top: 4px;
+        }
+
+        /* Action Buttons */
+        .action-bar {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 12px;
+            z-index: 1000;
+        }
+
+        .btn-print {
+            background: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(11, 78, 162, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s;
+        }
+
+        .btn-print:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Print Specific Adjustments */
         @media print {
-            .no-print-zone, .btn-remove, .search-panel, .row-empty, button { display: none !important; }
-            body { background: white; padding: 0; }
-            .invoice-container { border: none; box-shadow: none; margin: 0; width: 100%; height: auto; }
-            .field input, .field select, .test-search, .manual-test-input { border: none !important; appearance: none; pointer-events: none; color: #000 !important; }
-            .field { border-bottom: 1px dashed #ccc; }
+            @page { size: A4 portrait; margin: 0; }
+            body { background: white; padding: 0; margin: 0; }
+            .invoice-sheet { box-shadow: none; border-radius: 0; width: 100%; border: none; margin: 0; }
+            .action-bar, .counter-search-box, .btn-delete-row, .invoice-table th:last-child, .invoice-table td:last-child { display: none; }
+            .patient-box input { border: none; background: transparent; padding: 0; font-weight: 600; color: #000; }
+            .discount-input { border: none; background: transparent; padding: 0; font-weight: 600; color: #000; outline: none; }
+            .invoice-table th { background-color: var(--primary) !important; color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .counter-notes { background: transparent !important; border: none; padding: 0; color: #000; }
         }
     </style>
 </head>
 <body>
 
-<div class="no-print-zone">
-    <button class="btn btn-search" onclick="toggleSearch()">🔍 Search History</button>
-    <button class="btn btn-main" onclick="processInvoice()">💾 Save & Download JPG</button>
-    <button class="btn btn-wa" onclick="shareWhatsApp()">📱 WhatsApp</button>
-    <button class="btn" style="background:#95a5a6" onclick="location.reload()">🔄 New Bill</button>
-</div>
+    <div class="invoice-sheet">
+        <div>
+            <!-- Header Section with Original SVG Logo Code -->
+            <div class="invoice-header">
+                <div class="lab-brand">
+                    <div class="lab-logo-wrap">
+                        <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto;">
+                            <circle cx="300" cy="150" r="120" fill="none" stroke="#1da1f2" stroke-width="10"/>
+                            <circle cx="300" cy="150" r="135" fill="none" stroke="#1da1f2" stroke-width="4"/>
+                            <circle cx="300" cy="150" r="105" fill="none" stroke="#1da1f2" stroke-width="4"/>
+                            <rect x="90" y="120" rx="12" ry="12" width="420" height="60" fill="#ffffff"/>
+                            <text x="300" y="162" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="40" font-weight="900">
+                                <tspan fill="#0b4ea2">Patel Diagnostic </tspan>
+                                <tspan fill="#d71920">Udaipur</tspan>
+                            </text>
+                        </svg>
+                    </div>
+                    <div>
+                        <p style="margin-top: 6px;"><i class="fas fa-map-marker-alt" style="color: var(--primary);"></i> Titaradi, Udaipur, Rajasthan - 313001 | Ph: 8209746239</p>
+                        <p><i class="fas fa-home" style="color: var(--primary);"></i> 100% Free Door-to-Door Home Sample Collection</p>
+                    </div>
+                </div>
+                <div class="invoice-meta">
+                    <h2>Tax Invoice / Bill</h2>
+                    <p><strong>Bill No:</strong> <span id="autoBillNo" style="font-weight: 600; color: #000;"></span></p>
+                    <p><strong>Date:</strong> <span id="autoDate" style="font-weight: 600; color: #000;"></span></p>
+                </div>
+            </div>
 
-<div id="searchPanel" class="search-panel">
-    <input type="text" id="searchQuery" placeholder="Find Name, Mobile or ID..." style="padding:10px; width:350px;">
-    <button class="btn btn-search" onclick="runSearch()" style="padding:10px;">Search</button>
-    <div id="searchRes" style="margin-top:20px; max-height: 300px; overflow-y: auto;"></div>
-</div>
+            <!-- Patient Details Editable Inputs Box -->
+            <div class="patient-box">
+                <div>
+                    <label>Patient Name</label>
+                    <input type="text" id="p-name" placeholder="Enter Name">
+                </div>
+                <div>
+                    <label>Age / Sex</label>
+                    <input type="text" id="p-agesex" placeholder="e.g. 42 / Male">
+                </div>
+                <div>
+                    <label>Contact No.</label>
+                    <input type="tel" id="p-contact" placeholder="Phone Number">
+                </div>
+                <div style="grid-column: span 2;">
+                    <label>Address / Locality</label>
+                    <input type="text" id="p-address" placeholder="Full Address">
+                </div>
+            </div>
 
-<div class="invoice-container" id="invoiceCard">
-    <div class="header">
-        <div class="lab-brand">
-            <h1>PATEL DIAGNOSTIC UDAIPUR</h1>
-            <p>A Home Blood Collection Service Provider in Udaipur<br>Pathology | Biochemistry | Health Checkups<br>Titaradi, Udaipur | Ph: 8209746239</p>
+            <!-- Reception Interactive Test Search Bar -->
+            <div class="counter-search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="counterSearchInput" placeholder="Search and select from 200+ tests/packages to add..." onkeyup="filterCounterTests()" autocomplete="off">
+                <div id="searchSuggestions" class="search-suggestions"></div>
+            </div>
+
+            <!-- Interactive Selected Tests Table -->
+            <div class="table-container">
+                <table class="invoice-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 30px;">#</th>
+                            <th>Test / Package Description</th>
+                            <th style="width: 80px;">Rate (₹)</th>
+                            <th style="width: 80px;">Discount (₹)</th>
+                            <th style="width: 80px;">Amount (₹)</th>
+                            <th style="width: 25px;" class="print-hide"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="billingTableBody">
+                        <!-- Rows will be added dynamically here -->
+                    </tbody>
+                </table>
+            </div>
         </div>
-        <div class="barcode-box">
-            <div class="inv-text">ID: <span id="inv-id"></span></div>
-            <svg id="barcode"></svg>
-            <div id="curr-time" style="font-size: 11px; font-weight: bold; margin-top: 3px; color: #666;"></div>
+
+        <!-- Lower Section: Counter Notes & Grand Total Summary -->
+        <div class="invoice-summary-section">
+            <div class="counter-notes">
+                <p style="color: var(--primary); font-weight: 700; margin-bottom: 2px;">Notes / Terms:</p>
+                <p>• Results will be shared digitally on the registered WhatsApp number.<br>• 100% Free Door-to-Door Home Sample Collection applied.<br>• Please verify patient details before payment.</p>
+            </div>
+
+            <div class="totals-box">
+                <div class="totals-row">
+                    <span>Gross Amount:</span>
+                    <span>₹<span id="sumGross">0</span></span>
+                </div>
+                <div class="totals-row" style="color: #059669; font-weight: 600;">
+                    <span>Total Discount:</span>
+                    <span>- ₹<span id="sumDiscount">0</span></span>
+                </div>
+                <div class="totals-row">
+                    <span>Home Collection Fee:</span>
+                    <span style="color: #059669; font-weight: 700;">FREE</span>
+                </div>
+                <div class="totals-row grand-total">
+                    <span>Net Payable:</span>
+                    <span>₹<span id="sumNet">0</span></span>
+                </div>
+            </div>
         </div>
     </div>
 
-    <form id="billingForm">
-        <div class="patient-grid">
-            <div class="field"><label>Patient Name*:</label><input type="text" id="name" required></div>
-            <div class="field">
-                <label>Age/Sex*:</label>
-                <input type="text" id="age" style="width: 45px;" placeholder="Age" required>
-                <select id="sex" style="width: 55px;"><option>M</option><option>F</option></select>
-            </div>
-            <div class="field"><label>Mobile No*:</label><input type="tel" id="mobile" pattern="[0-9]{10}" required></div>
-            <div class="field"><label>Ref. By:</label><input type="text" id="ref" placeholder="Self"></div>
-        </div>
+    <!-- Floating Action Bar -->
+    <div class="action-bar">
+        <button onclick="window.print()" class="btn-print"><i class="fas fa-print"></i> Print Invoice</button>
+    </div>
 
-        <table>
-            <thead><tr><th width="75%">Investigation</th><th width="25%" style="text-align:right;">Price (₹)</th></tr></thead>
-            <tbody id="testRows">
-                <tr class="row-empty">
-                    <td>
-                        <div class="test-input-group">
-                            <input list="testList" class="test-search" placeholder="Search or Type Test..." onchange="handleSearchSelect(this)">
-                            <datalist id="testList">
-                                <option value="24 HRS. URINARY PROTEIN TOTAL" data-p="200.00">24 HRS. URINARY PROTEIN TOTAL</option>
-                                <option value="COMPLETE BLOOD COUNT" data-p="300.00">COMPLETE BLOOD COUNT</option>
-                                <option value="LIVER FUNCTION TEST (LFT)" data-p="650.00">LIVER FUNCTION TEST (LFT)</option>
-                                <option value="LIPID PROFILE PANEL" data-p="500.00">LIPID PROFILE PANEL</option>
-                                <option value="THYROID PROFILE" data-p="500.00">THYROID PROFILE</option>
-                                <option value="FASTING BLOOD GLUCOSE" data-p="80.00">FASTING BLOOD GLUCOSE</option>
-                            </datalist>
-                        </div>
-                    </td>
-                    <td>
-                        <input type="number" class="price-display" value="0" oninput="recalc()">
-                        <button type="button" class="btn-remove no-print" onclick="removeRow(this)">✖</button>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-        <button type="button" class="no-print" onclick="addRow()" style="margin-top:12px;">+ Add Next Row</button>
-
-        <div class="summary-wrapper">
-            <div class="summary-table">
-                <div class="sum-row"><span>Sub-Total:</span> <span>₹<span id="subTotal">0.00</span></span></div>
-                <div class="sum-row">
-                    <span>Discount:</span> 
-                    <div style="display:flex; gap:5px;">
-                        <input type="number" id="discPerc" placeholder="%" oninput="recalcPerc()" style="width:40px; text-align:right; border:1px solid #ccc;">
-                        <input type="number" id="disc" value="0" oninput="recalc()" style="width:60px; text-align:right;">
-                    </div>
-                </div>
-                <div class="sum-row"><span>Paid:</span> <input type="number" id="paid" value="0" oninput="recalc()" style="width:70px; text-align:right;"></div>
-                <div class="sum-row grand-total"><span>Due:</span> <span>₹<span id="dueTotal">0.00</span></span></div>
-            </div>
-        </div>
-    </form>
-</div>
-
-<script>
-    const START_SERIAL = 20262001;
-    const G_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzZDkrXQmPRFEwNcJdTGq_P9DNRJim0cIPj92GvmBFBXpRSsAdI4i2NJjKqvv8sui8d/exec"; 
-    
-    let currentActiveID = "";
-    let clockInterval;
-
-    function handleSearchSelect(input) {
-        const row = input.closest('tr');
-        const priceInput = row.querySelector('.price-display');
-        const list = document.getElementById('testList');
-        const option = Array.from(list.options).find(opt => opt.value === input.value);
-
-        if (option) {
-            priceInput.value = option.getAttribute('data-p');
-            priceInput.readOnly = true;
-            row.classList.remove('row-empty');
-        } else if (input.value !== "") {
-            priceInput.readOnly = false;
-            row.classList.remove('row-empty');
-        } else {
-            row.classList.add('row-empty');
-            priceInput.value = 0;
-        }
-        recalc();
-    }
-
-    function recalcPerc() {
-        const sub = parseFloat(document.getElementById('subTotal').innerText || 0);
-        const perc = parseFloat(document.getElementById('discPerc').value || 0);
-        const discAmount = (sub * (perc / 100)).toFixed(2);
-        document.getElementById('disc').value = discAmount;
-        recalc();
-    }
-
-    function recalc() {
-        let sub = 0;
-        document.querySelectorAll('.price-display').forEach(i => sub += parseFloat(i.value || 0));
-        const d = parseFloat(document.getElementById('disc').value || 0);
-        const p = parseFloat(document.getElementById('paid').value || 0);
-        document.getElementById('subTotal').innerText = sub.toFixed(2);
-        document.getElementById('dueTotal').innerText = (sub - d - p).toFixed(2);
-    }
-
-    function generateInvoiceID(manualID = null) {
-        if(manualID) { currentActiveID = manualID; } 
-        else {
-            let last = localStorage.getItem('last_pdu_serial');
-            last = last ? parseInt(last) + 1 : START_SERIAL;
-            currentActiveID = "PDU" + last;
-        }
-        document.getElementById('inv-id').innerText = currentActiveID;
-        JsBarcode("#barcode", currentActiveID, { format: "CODE128", width: 1.8, height: 40, displayValue: false, margin: 0 });
-    }
-
-    function updateClock(manualTime = null) {
-        if(manualTime) { document.getElementById('curr-time').innerText = manualTime; } 
-        else {
+    <script>
+        // Auto Generate Bill Number and Current Date on Load
+        window.onload = () => {
             const now = new Date();
-            document.getElementById('curr-time').innerText = now.toLocaleDateString('en-GB') + ' | ' + now.toLocaleTimeString('en-GB');
-        }
-    }
-
-    function startLiveClock() { updateClock(); clockInterval = setInterval(updateClock, 1000); }
-    generateInvoiceID();
-    startLiveClock();
-
-    function addRow() {
-        const row = document.querySelector('#testRows tr').cloneNode(true);
-        row.classList.add('row-empty');
-        row.querySelector('.price-display').value = 0;
-        row.querySelector('.test-search').value = "";
-        document.getElementById('testRows').appendChild(row);
-        return row;
-    }
-
-    function removeRow(btn) {
-        if(document.querySelectorAll('#testRows tr').length > 1) { btn.closest('tr').remove(); recalc(); }
-    }
-
-    function processInvoice() {
-        const form = document.getElementById('billingForm');
-        if(!form.checkValidity()) { form.reportValidity(); return; }
-
-        const btn = document.querySelector('.btn-main');
-        btn.innerText = "Processing JPG...";
-        btn.disabled = true;
-
-        const tests = [];
-        document.querySelectorAll('#testRows tr:not(.row-empty)').forEach(r => {
-            const testName = r.querySelector('.test-search').value;
-            if(testName) { tests.push({v: testName, p: r.querySelector('.price-display').value}); }
-        });
-
-        const record = {
-            id: currentActiveID,
-            name: document.getElementById('name').value,
-            age: document.getElementById('age').value,
-            sex: document.getElementById('sex').value,
-            mob: document.getElementById('mobile').value,
-            ref: document.getElementById('ref').value,
-            tests: tests,
-            subTotal: document.getElementById('subTotal').innerText,
-            disc: document.getElementById('disc').value,
-            paid: document.getElementById('paid').value,
-            due: document.getElementById('dueTotal').innerText,
-            date: document.getElementById('curr-time').innerText
+            
+            // Format: PDU-YYMMDD-XXXX (Random 4 digits)
+            const yy = now.getFullYear().toString().slice(-2);
+            const mm = (now.getMonth() + 1).toString().padStart(2, '0');
+            const dd = now.getDate().toString().padStart(2, '0');
+            const randomCode = Math.floor(1000 + Math.random() * 9000);
+            
+            document.getElementById("autoBillNo").innerText = `PDU-${yy}${mm}${dd}-${randomCode}`;
+            
+            // Format: 25 August, 2026
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            document.getElementById("autoDate").innerText = now.toLocaleDateString('en-IN', options);
         };
 
-        let db = JSON.parse(localStorage.getItem('pdu_final_sync_db') || '[]');
-        db.push(record);
-        localStorage.setItem('pdu_final_sync_db', JSON.stringify(db));
-        localStorage.setItem('last_pdu_serial', currentActiveID.replace("PDU", ""));
+        // Master list of 200+ tests and packages
+        const masterTests = [
+            { name: "PDU Value Health Package (11 Profiles)", price: 2499 },
+            { name: "PDU FIT - 01 Essential Vital", price: 899 },
+            { name: "PDU FIT - 02 Comprehensive Care", price: 1399 },
+            { name: "PDU FIT - 03 Advanced Health B12", price: 1699 },
+            { name: "PDU FIT - 04 Advanced Health Vit-D", price: 1999 },
+            { name: "Complete Blood Count (CBC) Test", price: 300 },
+            { name: "Thyroid Profile Total (T3/T4/TSH)", price: 350 },
+            { name: "Thyroid Profile Free (FT3/FT4/TSH)", price: 750 },
+            { name: "Lipid Profile Test", price: 500 },
+            { name: "Liver Function Test (LFT)", price: 600 },
+            { name: "Kidney Function Test (KFT)", price: 600 },
+            { name: "HBA1C Blood Test", price: 450 },
+            { name: "Vitamin D 25-Hydroxy Test", price: 1000 },
+            { name: "Vitamin B12 Blood Test", price: 800 },
+            { name: "Blood Sugar Fasting & PP", price: 150 },
+            { name: "Urine Routine & Microscopic", price: 150 },
+            { name: "Absolute Basophils Count Blood Test", price: 160 },
+            { name: "Absolute Eosinophil Count (AEC) Test", price: 100 },
+            { name: "Absolute Granulocyte Count Blood Test", price: 160 },
+            { name: "Absolute Lymphocyte Count Blood Test", price: 160 },
+            { name: "Absolute Monocyte Count Blood Test", price: 160 },
+            { name: "Absolute Neutrophil Count (ANC) Blood Test", price: 160 },
+            { name: "Absolute Reticulocyte Count Blood Test", price: 380 },
+            { name: "Acid Phosphatase Total Blood Test", price: 400 },
+            { name: "ADA Test (Adenosine Deaminase), Serum", price: 600 },
+            { name: "Albumin Blood Test", price: 140 },
+            { name: "Alkaline Phosphatase Blood Test (ALP Test)", price: 140 },
+            { name: "ALT/SGPT Blood Test", price: 140 },
+            { name: "Ammonia Blood Test", price: 1000 },
+            { name: "Amylase Blood Test", price: 420 },
+            { name: "Anaemia Profile Basic", price: 1200 },
+            { name: "Anaemia Profile-Extensive", price: 1800 },
+            { name: "Anti CCP Test", price: 1050 },
+            { name: "Anti Double Stranded DNA Test", price: 1000 },
+            { name: "Anti Mullerian Hormone (AMH) Test", price: 1600 },
+            { name: "Anti Nuclear Antibody (ANA) Test", price: 600 },
+            { name: "ASO Titre Blood Test", price: 400 },
+            { name: "Anti-Thyroglobulin Antibody Test", price: 1000 },
+            { name: "Anti-Thyroid Peroxidase Antibody Test", price: 1000 },
+            { name: "Apolipoprotein A1 & B Blood Test", price: 1000 },
+            { name: "AST/SGOT Blood Test", price: 140 },
+            { name: "BNP Blood Test", price: 2000 },
+            { name: "Beta HCG Test", price: 600 },
+            { name: "Bilirubin Profile Blood Test", price: 240 },
+            { name: "Blood Group & RH Factor Test", price: 150 },
+            { name: "Blood Urea Nitrogen (BUN) Test", price: 140 },
+            { name: "C - Reactive Protein (CRP) Test", price: 380 },
+            { name: "C-Peptide Test-Fasting", price: 1000 },
+            { name: "CA 125 Test", price: 800 },
+            { name: "CA 15.3 Test", price: 800 },
+            { name: "CA 19.9 Test", price: 800 },
+            { name: "Calcium Blood Test", price: 180 },
+            { name: "Cardiac Profile - Basic", price: 1000 },
+            { name: "CEA Test", price: 600 },
+            { name: "Ceruloplasmin Test", price: 1000 },
+            { name: "Chikungunya IgM Test", price: 600 },
+            { name: "Chloride Blood Test", price: 180 },
+            { name: "Cholesterol Total Blood Test", price: 140 },
+            { name: "CK MB Blood Test", price: 600 },
+            { name: "CK NAC Blood Test (CPK)", price: 400 },
+            { name: "Cortisol Serum Test-Fasting", price: 600 },
+            { name: "Cotinine/Nicotine Test, Urine", price: 1500 },
+            { name: "Creatinine Blood Test", price: 140 },
+            { name: "D-Dimer Test-Quantitative", price: 1100 },
+            { name: "Dengue Duo Screening Test", price: 1000 },
+            { name: "Dengue IgG & IgM Antibody Test", price: 600 },
+            { name: "Dengue NS1 Antigen Test", price: 600 },
+            { name: "Diabetes Screening - Basic", price: 500 },
+            { name: "Double Marker Test", price: 2200 },
+            { name: "Electrolytes Blood Test", price: 450 },
+            { name: "ESR Blood Test", price: 100 },
+            { name: "Estradiol (E2) Hormone Test", price: 600 },
+            { name: "Ferritin Blood Test", price: 600 },
+            { name: "Fever Profile Extensive", price: 1600 },
+            { name: "Fever Profile-Basic", price: 1000 },
+            { name: "Fibrinogen Blood Test", price: 600 },
+            { name: "Folic Acid Blood Test", price: 800 },
+            { name: "Free PSA Test", price: 1200 },
+            { name: "Free Testosterone Test", price: 1000 },
+            { name: "FSH Hormone Test", price: 500 },
+            { name: "G6PD Blood Test", price: 600 },
+            { name: "Gamma GT (GGT) Blood Test", price: 280 },
+            { name: "Glucose Tolerance Test (GTT)", price: 250 },
+            { name: "H. Pylori Antibody Test", price: 1000 },
+            { name: "Hepatitis A IgM Test", price: 800 },
+            { name: "HBsAg Antigen Test", price: 300 },
+            { name: "HCV Antibody Test", price: 450 },
+            { name: "HEV IgM Test", price: 800 },
+            { name: "HIV 1 & 2 Antibody Test", price: 350 },
+            { name: "HIV DUO Test", price: 800 },
+            { name: "HLA B-27 Test", price: 2500 },
+            { name: "Homocysteine Blood Test", price: 1000 },
+            { name: "HS CRP Test", price: 600 },
+            { name: "IgE Total Antibody Test", price: 600 },
+            { name: "Iron Studies Test", price: 800 },
+            { name: "LDH Blood Test", price: 400 },
+            { name: "LDL Cholesterol Test", price: 200 },
+            { name: "Lipase Blood Test", price: 450 },
+            { name: "Lipoprotein (A) Test", price: 800 },
+            { name: "Magnesium Blood Test", price: 450 },
+            { name: "Malarial Antigen Test", price: 300 },
+            { name: "Microalbuminuria Urine Test", price: 500 },
+            { name: "NT Pro-BNP Blood Test", price: 2500 },
+            { name: "Occult Blood Stool Test", price: 200 },
+            { name: "Parathyroid Hormone (PTH) Test", price: 1200 },
+            { name: "Phosphorus Blood Test", price: 180 },
+            { name: "Platelet Count Test", price: 150 },
+            { name: "Potassium Blood Test", price: 180 },
+            { name: "Pre-Operative Profile-Basic", price: 1600 },
+            { name: "Progesterone Test", price: 600 },
+            { name: "Prolactin Test", price: 500 },
+            { name: "Prostate Specific Antigen (PSA)", price: 650 },
+            { name: "Prothrombin Time (PT/INR)", price: 450 },
+            { name: "Quadruple Marker Test", price: 3200 },
+            { name: "RA Factor Test", price: 450 },
+            { name: "Rubella Antibody Test", price: 1000 },
+            { name: "Serum Iron Test", price: 400 },
+            { name: "Sickling Test", price: 300 },
+            { name: "Sodium Blood Test", price: 180 },
+            { name: "Sperm Analysis Test", price: 400 },
+            { name: "Stool Routine Test", price: 150 },
+            { name: "Testosterone Total Test", price: 500 },
+            { name: "TORCH Profile Extensive", price: 4000 },
+            { name: "Triglycerides Test", price: 180 },
+            { name: "Triple Marker Test", price: 2800 },
+            { name: "Troponin I Test", price: 700 },
+            { name: "Typhoid Typhidot Test", price: 450 },
+            { name: "Urea & Uric Acid Test", price: 280 },
+            { name: "VDRL Test", price: 250 },
+            { name: "Widal Test", price: 200 }
+        ];
 
-        // Sync with Google Sheets (No-cors mode)
-        fetch(G_SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors", 
-            headers: { "Content-Type": "text/plain" },
-            body: JSON.stringify(record)
-        }).catch(err => console.error("Sync Error", err));
-
-        // Generate High-Quality JPG Image using html2canvas
-        const card = document.getElementById('invoiceCard');
-        html2canvas(card, { scale: 2, useCORS: true }).then(canvas => {
-            const link = document.createElement('a');
-            const pName = (document.getElementById('name').value.trim() || "Guest");
-            const dateStr = new Date().toISOString().split('T')[0];
+        function filterCounterTests() {
+            const query = document.getElementById('counterSearchInput').value.toLowerCase().trim();
+            const box = document.getElementById('searchSuggestions');
+            box.innerHTML = '';
             
-            link.download = `${pName} - ${currentActiveID} (${dateStr}).jpg`;
-            link.href = canvas.toDataURL('image/jpeg', 0.95);
-            link.click();
+            if (query.length === 0) {
+                box.style.display = 'none';
+                return;
+            }
 
-            setTimeout(() => { location.reload(); }, 1200);
-        }).catch(err => {
-            console.error("Image Generation Error", err);
-            alert("Saved to cloud/history, but image download failed. Please try again.");
-            btn.innerText = "💾 Save & Download JPG";
-            btn.disabled = false;
-        });
-    }
+            const matches = masterTests.filter(t => t.name.toLowerCase().includes(query));
+            if (matches.length === 0) {
+                box.style.display = 'none';
+                return;
+            }
 
-    function toggleSearch() {
-        const p = document.getElementById('searchPanel');
-        p.style.display = (p.style.display === 'block') ? 'none' : 'block';
-    }
+            box.style.display = 'block';
+            matches.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'suggestion-item';
+                div.innerHTML = `<span>${item.name}</span><strong>₹${item.price}</strong>`;
+                div.onclick = () => addTestToBill(item.name, item.price);
+                box.appendChild(div);
+            });
+        }
 
-    function runSearch() {
-        const q = document.getElementById('searchQuery').value.toLowerCase();
-        const db = JSON.parse(localStorage.getItem('pdu_final_sync_db') || '[]');
-        const res = db.filter(r => r.name.toLowerCase().includes(q) || r.mob.includes(q) || r.id.toLowerCase().includes(q));
-        let h = '<table style="width:100%; font-size:12px;"><tr><th>ID</th><th>Patient</th><th>Action</th></tr>';
-        res.reverse().forEach(r => {
-            h += `<tr><td>${r.id}</td><td>${r.name}</td><td><button onclick='reprint("${r.id}")'>Reprint</button></td></tr>`;
-        });
-        document.getElementById('searchRes').innerHTML = res.length ? h + '</table>' : 'No records.';
-    }
+        function addTestToBill(name, price) {
+            const tbody = document.getElementById('billingTableBody');
+            const row = tbody.insertRow();
+            
+            row.innerHTML = `
+                <td class="row-index"></td>
+                <td style="font-weight: 500;">${name}</td>
+                <td>₹${price}</td>
+                <td>
+                    <input type="number" class="discount-input" value="0" min="0" max="${price}" oninput="updateCalculations()">
+                </td>
+                <td class="net-col" style="font-weight: 600;">₹${price}</td>
+                <td class="print-hide"><button class="btn-delete-row" onclick="removeRow(this)"><i class="fas fa-times"></i></button></td>
+            `;
+            
+            document.getElementById('counterSearchInput').value = '';
+            document.getElementById('searchSuggestions').style.display = 'none';
+            updateRowNumbers();
+            updateCalculations();
+        }
 
-    function shareWhatsApp() {
-        const msg = `Patient: ${document.getElementById('name').value}\nID: ${currentActiveID}\nDue: ₹${document.getElementById('dueTotal').innerText}`;
-        window.open(`https://wa.me/91${document.getElementById('mobile').value}?text=${encodeURIComponent(msg)}`, '_blank');
-    }
-</script>
+        function removeRow(btn) {
+            const row = btn.closest('tr');
+            row.remove();
+            updateRowNumbers();
+            updateCalculations();
+        }
+        
+        function updateRowNumbers() {
+            const rows = document.getElementById('billingTableBody').rows;
+            for (let i = 0; i < rows.length; i++) {
+                rows[i].querySelector('.row-index').innerText = i + 1;
+            }
+        }
+
+        function updateCalculations() {
+            const rows = document.getElementById('billingTableBody').rows;
+            let gross = 0;
+            let totalDisc = 0;
+
+            for (let i = 0; i < rows.length; i++) {
+                // Parse Price
+                const priceText = rows[i].cells[2].innerText.replace('₹', '').replace(/,/g, '').trim();
+                const price = parseFloat(priceText) || 0;
+                
+                // Parse Discount
+                const discInput = rows[i].cells[3].querySelector('input');
+                const disc = discInput ? (parseFloat(discInput.value) || 0) : 0;
+                
+                // Calculate Net per item
+                const net = Math.max(0, price - disc);
+                rows[i].querySelector('.net-col').innerText = '₹' + net.toLocaleString('en-IN');
+
+                gross += price;
+                totalDisc += disc;
+            }
+
+            const netPayable = Math.max(0, gross - totalDisc);
+
+            // Update DOM
+            document.getElementById('sumGross').innerText = gross.toLocaleString('en-IN');
+            document.getElementById('sumDiscount').innerText = totalDisc.toLocaleString('en-IN');
+            document.getElementById('sumNet').innerText = netPayable.toLocaleString('en-IN');
+        }
+    </script>
 </body>
 </html>
