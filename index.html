@@ -2,572 +2,1162 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- Enforced Desktop Viewport Configuration matching your primary website setup -->
-    <meta name="viewport" content="width=1280, initial-scale=0.3, maximum-scale=3.0, user-scalable=yes">
-    <title>Reception Billing Counter - Patel Diagnostic Udaipur</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- html2canvas library for downloading invoice as JPG -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PATEL DIAGNOSTIC UDAIPUR - Login</title>
     <style>
-        :root {
-            --primary: #0b4ea2;
-            --primary-light: #e8f4fd;
-            --accent: #d71920;
-            --bg-light: #f4f7fb;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
         }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Outfit', sans-serif; }
-        html { min-width: 1200px; }
-        body { background-color: var(--bg-light); color: var(--text-main); padding: 30px 20px; display: flex; justify-content: center; align-items: flex-start; min-width: 1200px; overflow-x: auto; min-height: 100vh; }
-
-        /* A5 size container designed to print ONLY filled content with default desktop scaling */
-        .invoice-sheet {
-            background: white;
-            width: 210mm;
-            max-width: 100%;
-            padding: 12mm 18mm;
-            margin: 0 auto;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            border-radius: 12px;
+        body {
+            background-color: #f4f6f8;
+            color: #000;
             display: flex;
-            flex-direction: column;
-            gap: 14px;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
         }
-
-        /* Top Header Area */
-        .invoice-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            border-bottom: 2px solid var(--primary);
+        .login-card {
+            background: #fff;
+            padding: 40px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #000;
             padding-bottom: 12px;
         }
-
-        .lab-brand {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .lab-logo-wrap {
-            width: 140px;
-            flex-shrink: 0;
-        }
-
-        .lab-brand p {
-            font-size: 11.5px;
-            color: var(--text-muted);
-            margin-top: 4px;
-            line-height: 1.4;
-        }
-
-        .invoice-meta {
-            text-align: right;
-        }
-
-        .invoice-meta h2 {
-            font-size: 17px;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 1px;
+        .login-header h1 {
+            font-size: 18px;
+            font-weight: bold;
             margin-bottom: 4px;
         }
-
-        .invoice-meta p {
+        .login-header p {
             font-size: 12px;
-            color: var(--text-muted);
-            margin-bottom: 2px;
+            color: #555;
         }
-
-        /* Patient Details Inputs Box */
-        .patient-box {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
-            background: var(--bg-light);
-            padding: 10px 14px;
-            border-radius: 6px;
+        .form-group {
+            margin-bottom: 15px;
         }
-
-        .patient-box div label {
-            color: var(--primary);
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
+        .form-group label {
             display: block;
-            margin-bottom: 3px;
-        }
-
-        .patient-box input {
-            width: 100%;
-            padding: 5px 8px;
-            border: 1px solid #cbd5e1;
-            border-radius: 4px;
-            font-size: 12.5px;
-            font-weight: 600;
-            outline: none;
-            background: white;
-            color: var(--text-main);
-        }
-
-        .patient-box input:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 2px var(--primary-light);
-        }
-
-        /* Reception Test Selector Search Bar */
-        .counter-search-box {
-            position: relative;
-        }
-
-        .counter-search-box input {
-            width: 100%;
-            padding: 10px 15px 10px 38px;
-            border: 1.5px solid var(--primary);
-            border-radius: 6px;
             font-size: 13px;
-            outline: none;
-            background: #fff;
+            font-weight: bold;
+            margin-bottom: 5px;
         }
-
-        .counter-search-box i {
-            position: absolute;
-            left: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--primary);
-            font-size: 14px;
-        }
-
-        .search-suggestions {
-            position: absolute;
-            top: 100%;
-            left: 0;
+        .form-group input {
             width: 100%;
-            max-height: 200px;
-            overflow-y: auto;
-            background: white;
-            border: 1px solid #cbd5e1;
-            border-radius: 0 0 6px 6px;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
-            z-index: 100;
+            padding: 8px 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .btn-login {
+            width: 100%;
+            background: #0275d8;
+            color: white;
+            border: none;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn-login:hover {
+            background: #025aa5;
+        }
+        .error-msg {
+            color: #d9534f;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 10px;
             display: none;
         }
 
-        .suggestion-item {
-            padding: 9px 14px;
-            font-size: 12.5px;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            border-bottom: 1px solid #f1f5f9;
-        }
-
-        .suggestion-item:hover {
-            background: var(--primary-light);
-            color: var(--primary);
-        }
-
-        /* Test Items Table */
-        .invoice-table {
+        /* App Container (Hidden initially) */
+        #appContainer {
+            display: none;
+            background-color: #f4f6f8;
+            padding: 20px;
             width: 100%;
-            border-collapse: collapse;
-            font-size: 12px;
-        }
-
-        .invoice-table th, .invoice-table td {
-            padding: 7px 10px;
-            text-align: left;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .invoice-table th {
-            background-color: var(--primary);
-            color: white;
-            font-weight: 600;
-        }
-
-        .invoice-table th:nth-child(3), .invoice-table td:nth-child(3),
-        .invoice-table th:nth-child(4), .invoice-table td:nth-child(4),
-        .invoice-table th:nth-child(5), .invoice-table td:nth-child(5) {
-            text-align: right;
-        }
-
-        .discount-input {
-            width: 70px; 
-            padding: 3px 6px; 
-            border: 1px solid #cbd5e1; 
-            border-radius: 4px; 
-            font-size: 12px;
-            text-align: right;
-        }
-
-        .table-container {
-            min-height: 130px;
-            max-height: 280px;
+            height: 100vh;
             overflow-y: auto;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
+            position: absolute;
+            top: 0;
+            left: 0;
         }
-
-        .btn-delete-row {
-            color: #ef4444;
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 14px;
-            padding: 2px;
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
         }
-
-        /* Totals & Grand Summary Section */
-        .invoice-summary-section {
+        .top-header-section {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            border-top: 2px solid #e2e8f0;
-            padding-top: 12px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
         }
-
-        .counter-notes {
-            font-size: 11.5px;
-            color: var(--text-muted);
-            max-width: 300px;
-            line-height: 1.4;
-            background: #f8fafc;
-            padding: 10px;
-            border-radius: 6px;
-            border: 1px solid #e2e8f0;
+        .business-header h1 {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 4px;
         }
-
-        .totals-box {
-            width: 270px;
+        .business-header p {
             font-size: 13px;
+            margin-bottom: 2px;
         }
-
-        .totals-row {
+        .receipt-title {
+            font-size: 18px;
+            font-weight: bold;
+            align-self: flex-start;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 20px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .info-row {
+            display: flex;
+        }
+        .info-label {
+            width: 120px;
+            font-weight: bold;
+        }
+        .info-value {
+            flex: 1;
+        }
+        .info-value input, .info-value select, .totals-section input, table input {
+            width: 100%;
+            padding: 2px 4px;
+            font-size: 14px;
+            border: 1px solid transparent;
+            background: transparent;
+            border-radius: 2px;
+        }
+        .info-value input:hover, .info-value select:hover, .totals-section input:hover, table input:hover,
+        .info-value input:focus, .info-value select:focus, .totals-section input:focus, table input:focus {
+            border: 1px solid #ccc;
+            background: #fff;
+            outline: none;
+        }
+        .table-controls {
+            margin-bottom: 8px;
             display: flex;
             justify-content: space-between;
-            margin-bottom: 5px;
-        }
-
-        .totals-row.grand-total {
-            font-size: 16px;
-            font-weight: 800;
-            color: var(--accent);
-            border-top: 1px solid #cbd5e1;
-            padding-top: 6px;
-            margin-top: 5px;
-        }
-
-        /* Action Buttons placed right below Grand Total */
-        .invoice-actions-inline {
-            display: flex;
-            gap: 12px;
-            margin-top: 14px;
-            justify-content: flex-end;
-        }
-
-        .btn-action {
-            padding: 9px 18px;
-            border-radius: 6px;
-            font-weight: 700;
-            font-size: 12.5px;
-            border: none;
-            cursor: pointer;
-            display: inline-flex;
             align-items: center;
-            gap: 7px;
-            transition: transform 0.2s;
         }
-
-        .btn-action:hover {
-            transform: translateY(-1px);
+        .search-container {
+            position: relative;
+            flex: 1;
+            margin-right: 10px;
         }
-
-        .btn-print-action {
-            background: var(--primary);
+        .search-container input {
+            width: 100%;
+            padding: 6px 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: #fff;
+        }
+        .suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ccc;
+            max-height: 180px;
+            overflow-y: auto;
+            z-index: 10;
+            display: none;
+        }
+        .suggestion-item {
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .suggestion-item:hover {
+            background: #f0f0f0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        th {
+            border-top: 1px solid #000;
+            border-bottom: 1px solid #000;
+            padding: 6px 10px;
+            text-align: left;
+            background-color: #eee;
+            font-weight: bold;
+        }
+        td {
+            border-top: none;
+            border-bottom: none;
+            padding: 3px 10px;
+            text-align: left;
+        }
+        .table-end-line {
+            border-bottom: 1px solid #000;
+            margin-bottom: 20px;
+        }
+        td.num, th.num {
+            text-align: right;
+        }
+        .totals-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 20px;
+            font-size: 14px;
+            border-top: 2px solid #000;
+            padding-top: 15px;
+            margin-bottom: 15px;
+        }
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+        }
+        .total-label {
+            font-weight: bold;
+        }
+        .amount-words {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+        }
+        .footer-note {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 30px;
+            font-style: italic;
+        }
+        .btn {
+            background: none;
+            border: none;
+            color: #0275d8;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 4px 8px;
+        }
+        .btn:hover {
+            text-decoration: underline;
+        }
+        .btn-danger {
+            color: #d9534f;
+            font-size: 12px;
+        }
+        .print-btn-container {
+            text-align: right;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn-print {
+            background: #0275d8;
             color: white;
+            border: none;
+            padding: 8px 16px;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
         }
-
-        .btn-jpg-action {
-            background: #059669;
+        .btn-print:hover {
+            background: #025aa5;
+        }
+        .btn-logout {
+            background: #d9534f;
             color: white;
+            border: none;
+            padding: 8px 14px;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
         }
-
-        /* Print Specific Adjustments: Print ONLY filled content without extra blank pages */
+        .btn-logout:hover {
+            background: #c9302c;
+        }
         @media print {
-            @page { size: A5 portrait; margin: 5mm; }
-            body { background: white; padding: 0; margin: 0; min-width: 0; }
-            .invoice-sheet { box-shadow: none; border-radius: 0; width: 100%; border: none; margin: 0; padding: 0; }
-            .print-hide { display: none !important; }
-            .patient-box input { border: none; background: transparent; padding: 0; font-weight: 600; color: #000; }
-            .discount-input { border: none; background: transparent; padding: 0; font-weight: 600; color: #000; outline: none; }
-            .invoice-table th { background-color: var(--primary) !important; color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .counter-notes { background: transparent !important; border: none; padding: 0; color: #000; }
-            .table-container { max-height: none; overflow: visible; border: none; }
+            @page {
+                size: A4;
+                margin: 20mm 15mm;
+            }
+            .no-print, .table-controls {
+                display: none !important;
+            }
+            body {
+                background: none;
+                padding: 0;
+                display: block;
+                height: auto;
+            }
+            #appContainer {
+                background: none;
+                position: static;
+                padding: 0;
+                height: auto;
+                overflow: visible;
+            }
+            .container {
+                border: none;
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+                margin-top: 0 !important;
+            }
+            input, select {
+                border: none !important;
+                background: transparent !important;
+                outline: none !important;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="invoice-sheet" id="invoiceCaptureArea">
-        <div>
-            <!-- Header Section with Original SVG Logo Code -->
-            <div class="invoice-header">
-                <div class="lab-brand">
-                    <div class="lab-logo-wrap">
-                        <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto;">
-                            <circle cx="300" cy="150" r="120" fill="none" stroke="#1da1f2" stroke-width="10"/>
-                            <circle cx="300" cy="150" r="135" fill="none" stroke="#1da1f2" stroke-width="4"/>
-                            <circle cx="300" cy="150" r="105" fill="none" stroke="#1da1f2" stroke-width="4"/>
-                            <rect x="90" y="120" rx="12" ry="12" width="420" height="60" fill="#ffffff"/>
-                            <text x="300" y="162" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="40" font-weight="900">
-                                <tspan fill="#0b4ea2">Patel Diagnostic </tspan>
-                                <tspan fill="#d71920">Udaipur</tspan>
-                            </text>
-                        </svg>
-                    </div>
-                    <div>
-                        <p style="margin-top: 6px;"><i class="fas fa-map-marker-alt" style="color: var(--primary);"></i> Titaradi, Udaipur, Rajasthan - 313001 | Ph: 8209746239</p>
-                        <p><i class="fas fa-home" style="color: var(--primary);"></i> 100% Free Door-to-Door Home Sample Collection</p>
-                    </div>
-                </div>
-                <div class="invoice-meta">
-                    <h2>Tax Invoice / Bill</h2>
-                    <p><strong>Bill No:</strong> <span id="autoBillNo" style="font-weight: 600; color: #000;"></span></p>
-                    <p><strong>Date:</strong> <span id="autoDate" style="font-weight: 600; color: #000;"></span></p>
-                </div>
-            </div>
-
-            <!-- Patient Details Editable Inputs Box -->
-            <div class="patient-box" style="margin-top: 12px;">
-                <div>
-                    <label>Patient Name</label>
-                    <input type="text" id="p-name" placeholder="Enter Name">
-                </div>
-                <div>
-                    <label>Age / Sex</label>
-                    <input type="text" id="p-agesex" placeholder="e.g. 42 / Male">
-                </div>
-                <div>
-                    <label>Contact No.</label>
-                    <input type="tel" id="p-contact" placeholder="Phone Number">
-                </div>
-                <div style="grid-column: span 2;">
-                    <label>Address / Locality</label>
-                    <input type="text" id="p-address" placeholder="Full Address">
-                </div>
-            </div>
-
-            <!-- Reception Interactive Test Search Bar -->
-            <div class="counter-search-box print-hide" style="margin-top: 12px;">
-                <i class="fas fa-search"></i>
-                <input type="text" id="counterSearchInput" placeholder="Search and select from 200+ tests/packages to add..." onkeyup="filterCounterTests()" autocomplete="off">
-                <div id="searchSuggestions" class="search-suggestions"></div>
-            </div>
-
-            <!-- Interactive Selected Tests Table -->
-            <div class="table-container" style="margin-top: 12px;">
-                <table class="invoice-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 35px;">#</th>
-                            <th>Test / Package Description</th>
-                            <th style="width: 90px;">Rate (₹)</th>
-                            <th style="width: 90px;">Discount (₹)</th>
-                            <th style="width: 90px;">Amount (₹)</th>
-                            <th style="width: 30px;" class="print-hide"></th>
-                        </tr>
-                    </thead>
-                    <tbody id="billingTableBody">
-                        <!-- Dynamic items will appear here -->
-                    </tbody>
-                </table>
-            </div>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-card">
+        <div class="login-header">
+            <h1>PATEL DIAGNOSTIC UDAIPUR</h1>
+            <p>Billing Portal Login</p>
         </div>
+        <div class="form-group">
+            <label>User ID</label>
+            <input type="text" id="userId" placeholder="Enter User ID">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter Password">
+        </div>
+        <button class="btn-login" onclick="handleLogin()">Login</button>
+        <div id="errorMsg" class="error-msg">Invalid User ID or Password!</div>
+    </div>
 
-        <!-- Lower Section: Counter Notes & Grand Total Summary -->
-        <div>
-            <div class="invoice-summary-section">
-                <div class="counter-notes">
-                    <p style="color: var(--primary); font-weight: 700; margin-bottom: 2px;">Notes / Terms:</p>
-                    <p>• Results shared digitally on WhatsApp.<br>• 100% Free Door-to-Door Home Sample Collection applied[span_0](start_span)[span_0](end_span).</p>
+    <!-- Main Application Screen -->
+    <div id="appContainer">
+        <div class="container">
+            <!-- Top Controls (Print & Logout) -->
+            <div class="no-print print-btn-container">
+                <button class="btn-logout" onclick="handleLogout()">🔒 Logout</button>
+                <button class="btn-print" onclick="handlePrint()">🖨️ Print / Save to PDF</button>
+            </div>
+
+            <!-- Top Header Section with dividing line below -->
+            <div class="top-header-section" style="border-bottom: 2px solid #000; padding-bottom: 12px;">
+                <div class="business-header">
+                    <h1>PATEL DIAGNOSTIC UDAIPUR</h1>
+                    <p>Contact - 8209746239</p>
+                    <p>Mail - pateldiagnosticudaipur@gmail.com</p>
                 </div>
+                <div class="receipt-title">BILL / RECEIPT</div>
+            </div>
 
-                <div class="totals-box">
-                    <div class="totals-row">
-                        <span>Gross Amount:</span>
-                        <span>₹<span id="sumGross">0</span></span>
+            <!-- Patient & Lab Info -->
+            <div class="info-grid">
+                <div class="info-row">
+                    <div class="info-label">Lab Code :</div>
+                    <div class="info-value"><input type="text" id="labCode" value="" oninput="syncLabAndReceipt(this.value)"></div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Receipt No :</div>
+                    <div class="info-value"><input type="text" id="receiptNo" value="" oninput="syncLabAndReceipt(this.value)"></div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Name :</div>
+                    <div class="info-value"><input type="text" id="patientName" value="" placeholder="Enter Patient Name" oninput="updateDocumentTitle()"></div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Date :</div>
+                    <div class="info-value"><input type="text" id="receiptDate" value=""></div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Age/Sex :</div>
+                    <div class="info-value"><input type="text" id="ageSex" value="" placeholder="e.g. 30 Years / Male"></div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Referral :</div>
+                    <div class="info-value"><input type="text" id="referral" value="Self"></div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Center :</div>
+                    <div class="info-value"><input type="text" id="center" value="UDAIPUR"></div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Contact No :</div>
+                    <div class="info-value"><input type="text" id="contactNo" value="" placeholder="Enter Contact Number"></div>
+                </div>
+                <div class="info-row" style="grid-column: span 2;">
+                    <div class="info-label">Hospital :</div>
+                    <div class="info-value"><input type="text" id="hospital" value="PATEL DIAGNOSTIC UDAIPUR"></div>
+                </div>
+            </div>
+
+            <!-- Test Search Bar -->
+            <div class="table-controls no-print">
+                <div class="search-container">
+                    <input type="text" id="testSearch" placeholder="🔍 Type test name or code from master catalog to add test..." oninput="filterTests()">
+                    <div id="suggestions" class="suggestions"></div>
+                </div>
+            </div>
+
+            <!-- Test Items Table -->
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 15%;">Test Code</th>
+                        <th style="width: 55%;">Test Description</th>
+                        <th class="num" style="width: 15%;">Charges</th>
+                        <th class="num" style="width: 10%;">Discount</th>
+                        <th class="no-print" style="width: 5%; text-align: center;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="testTableBody">
+                </tbody>
+            </table>
+            <div class="table-end-line"></div>
+
+            <!-- Financial Breakdown -->
+            <div class="totals-section">
+                <div>
+                    <div class="total-row" style="margin-bottom: 6px;">
+                        <span class="total-label">Total Bill Amount :</span>
+                        <span id="totalBillAmount">0.00</span>
                     </div>
-                    <div class="totals-row" style="color: #059669; font-weight: 600;">
-                        <span>Total Discount:</span>
-                        <span>- ₹<span id="sumDiscount">0</span></span>
+                    <div class="total-row">
+                        <span class="total-label">Visiting Charges :</span>
+                        <span><input type="number" id="visitingCharges" value="0.00" oninput="calculateTotals()" style="width: 90px; text-align: right;"></span>
                     </div>
-                    <div class="totals-row">
-                        <span>Home Collection Fee:</span>
-                        <span style="color: #059669; font-weight: 700;">FREE[span_1](start_span)[span_1](end_span)</span>
+                </div>
+                <div>
+                    <div class="total-row" style="margin-bottom: 6px;">
+                        <span class="total-label">Net Amount :</span>
+                        <span id="netAmount">0.00</span>
                     </div>
-                    <div class="totals-row grand-total">
-                        <span>Net Payable:</span>
-                        <span>₹<span id="sumNet">0</span></span>
+                    <div class="total-row" style="margin-bottom: 6px;">
+                        <span class="total-label">Discount :</span>
+                        <span><input type="number" id="discountAmount" value="0.00" oninput="calculateTotals()" style="width: 90px; text-align: right;"></span>
+                    </div>
+                    <div class="total-row" style="margin-bottom: 6px;">
+                        <span class="total-label">Paid Amount :</span>
+                        <span><input type="number" id="paidAmount" value="0.00" oninput="calculateTotals()" style="width: 90px; text-align: right;"></span>
+                    </div>
+                    <div class="total-row">
+                        <span class="total-label">Balance Amount :</span>
+                        <span id="balanceAmount" style="font-weight: bold;">0.00</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Action Buttons placed right below Grand Total -->
-            <div class="invoice-actions-inline print-hide">
-                <button onclick="window.print()" class="btn-action btn-print-action"><i class="fas fa-print"></i> Print Invoice</button>
-                <button onclick="downloadJPG()" class="btn-action btn-jpg-action"><i class="fas fa-download"></i> Download JPG</button>
+            <div style="margin-bottom: 15px; font-size: 14px;">
+                <span style="font-weight: bold;">Remark :</span> <input type="text" id="remark" placeholder="Add remarks here..." style="width: 80%; padding: 4px;">
+            </div>
+
+            <!-- Amount in Words -->
+            <div class="amount-words">
+                Rupees <span id="amountInWords">Zero</span>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer-note">
+                This is computer generated invoice no signature required
             </div>
         </div>
     </div>
 
-    <script>
-        // Auto Generate Bill Number and Current Date on Load
-        window.onload = () => {
-            const now = new Date();
-            const yy = now.getFullYear().toString().slice(-2);
-            const mm = (now.getMonth() + 1).toString().padStart(2, '0');
-            const dd = now.getDate().toString().padStart(2, '0');
-            const randomCode = Math.floor(1000 + Math.random() * 9000);
-            
-            document.getElementById("autoBillNo").innerText = `PDU-${yy}${mm}${dd}-${randomCode}`;
-            
-            const options = { day: 'numeric', month: 'long', year: 'numeric' };
-            document.getElementById("autoDate").innerText = now.toLocaleDateString('en-IN', options);
+<script>
+    const testCatalog = [
+        { code: "PTTK", name: "PARTIAL THROMBOPLASTIN TIME-KAOLIN (PTTK)", price: 250.00 },
+        { code: "170H", name: "17-OH PROGESTERONE", price: 1000.00 },
+        { code: "24UHCAL", name: "24 HOURS URINARY CALCIUM", price: 150.00 },
+        { code: "24UMAG", name: "24 HOURS URINARY MAGNESIUM", price: 400.00 },
+        { code: "24UPHOS", name: "24 HOURS URINARY PHOSPHOROUS", price: 150.00 },
+        { code: "24UURIC", name: "24 HOURS URINARY URIC ACID", price: 150.00 },
+        { code: "24UCOPER", name: "24 HR URINARY COPPER", price: 700.00 },
+        { code: "24UPROCREAT", name: "24 HRS PROTEIN/CREATININE RATIO", price: 300.00 },
+        { code: "24UCALCREAT", name: "24 HRS URINARY CALCIUM.CREATININE RATIO", price: 300.00 },
+        { code: "24HUREA", name: "24 HRS URINARY UREA", price: 500.00 },
+        { code: "24HUCRE", name: "24 HRS URINARY UREA/CREATININE RATIO", price: 500.00 },
+        { code: "24UMICRO", name: "24 HRS URINE MICROALBUMIN", price: 450.00 },
+        { code: "24UACRATIO", name: "24 HRS URINE ALBUMIN CREATININE RATIO", price: 600.00 },
+        { code: "24UOS", name: "24 HRS URINE OSMOLALITY", price: 800.00 },
+        { code: "24HUSOD", name: "24 HRS URINE SODIUM", price: 500.00 },
+        { code: "24UCREAT", name: "24 HRS. URINARY CREATININE", price: 150.00 },
+        { code: "24UPROT", name: "24 HRS. URINARY PROTEIN TOTAL", price: 200.00 },
+        { code: "24HUCHLORI", name: "24 HRS. URINE CHLORIDE", price: 400.00 },
+        { code: "24HUPOT", name: "24 HRS. URINE POTASSIUM", price: 400.00 },
+        { code: "24UELEC", name: "24 URINARY ELECTROLITES", price: 400.00 },
+        { code: "D3", name: "25 OH VITAMIN D", price: 1500.00 },
+        { code: "ABC", name: "ABSOLATE BASOPHILIS COUNT", price: 100.00 },
+        { code: "AEC", name: "ABSOLATE EOSINOPHILI COUNT", price: 100.00 },
+        { code: "AMC", name: "ABSOLATE MONOCYTE COUNT", price: 100.00 },
+        { code: "ALC", name: "ABSOLUTE LYMPHOCYTE COUNTS", price: 100.00 },
+        { code: "ANC", name: "ABSOLUTE NEUTROPHIL COUNT", price: 180.00 },
+        { code: "ACP", name: "ACID PHOSPHATASE TOTAL PROSTATIC FRACTION", price: 500.00 },
+        { code: "FADA", name: "ADENOSINE DEAMINASE", price: 500.00 },
+        { code: "SADA", name: "ADENOSINE DEAMINASE (SERUM)", price: 500.00 },
+        { code: "SGPT", name: "ALANINE AMINO TRANSFERASE (SGPT-ALT)", price: 120.00 },
+        { code: "ALBU", name: "ALBUMIN", price: 100.00 },
+        { code: "ALBELU", name: "ALBUMIN (FLUID)", price: 100.00 },
+        { code: "SPOTALB", name: "ALBUMIN/CREATININE RATIO", price: 650.00 },
+        { code: "AFP", name: "ALPHA FETO PROTEIN (AFP)", price: 500.00 },
+        { code: "AMO", name: "AMMONIA", price: 1000.00 },
+        { code: "AMY", name: "AMYLASE", price: 400.00 },
+        { code: "FLUIDAMY", name: "AMYLASE FLUID", price: 400.00 },
+        { code: "ANA IMUNO", name: "ANA 17 IMMUNOBLOT", price: 3500.00 },
+        { code: "ANAIF", name: "ANA IMMUNO FLUORESCENCE", price: 1000.00 },
+        { code: "CSFACE", name: "ANGIOTENSIN CONVERTING ENZYME CSF", price: 3500.00 },
+        { code: "ACE", name: "ANGIOTENSIN CONVERTING ENZYME SERUM", price: 1100.00 },
+        { code: "AMOEB", name: "ANTI AMOEBIC ANTIBODY IGG", price: 850.00 },
+        { code: "ACLAG", name: "ANTI CARDIOLIPIN ANTIBODY IGG", price: 500.00 },
+        { code: "ACLAM", name: "ANTI CARDIOLIPIN ANTIBODY IGM", price: 500.00 },
+        { code: "DSDNAIGG", name: "ANTI DSDNA ANTIBODY IGG", price: 500.00 },
+        { code: "HAVIGG", name: "ANTI HAV TOTAL ANTIBODY", price: 700.00 },
+        { code: "HISTONES", name: "ANTI HISTONES ANTIBODY IGG", price: 3000.00 },
+        { code: "MPAB", name: "ANTI MALARIA ANTIBODY IGM", price: 250.00 },
+        { code: "AMAM2", name: "ANTI MITOCHONDRIA ANTIBODY IGG", price: 1500.00 },
+        { code: "AMH", name: "ANTI MULLERIAN HORMONE (AMH)", price: 1500.00 },
+        { code: "PAMH", name: "ANTI MULLERIAN HORMONE (AMH)", price: 1500.00 },
+        { code: "ANA", name: "ANTI NUCLEAR ANTIBODY", price: 500.00 },
+        { code: "APLAIGG", name: "ANTI PHOSPHOLIPID ANTIBODY (IGG)", price: 600.00 },
+        { code: "APLAIGM", name: "ANTI PHOSPHOLIPID ANTIBODY (IGM)", price: 600.00 },
+        { code: "COVM", name: "ANTI SARAS COV-2 ANTIBODY (IGM)", price: 1500.00 },
+        { code: "ASMA", name: "ANTI SMOOTH MUSCLE ANTIBODIES", price: 1500.00 },
+        { code: "AMA", name: "ANTI-MITOCHONDRIA ANTIBODY", price: 1500.00 },
+        { code: "BRUCELLAIGG", name: "ANTI-BRUCELLA IGG ANTIBODY", price: 600.00 },
+        { code: "BRUCELLGM", name: "ANTI-BRUCELLA IGG/IGM ANTIBODIES", price: 1200.00 },
+        { code: "BRUCELLAIGM", name: "ANTI-BRUCELLA IGM ANTIBODIES", price: 600.00 },
+        { code: "CCP", name: "ANTI-CCP", price: 1100.00 },
+        { code: "ECHI", name: "ANTI-ECHINOCOCCUS", price: 1000.00 },
+        { code: "HBCM", name: "ANTI-HBC IGM", price: 600.00 },
+        { code: "LKM", name: "ANTI-LIVER KIDNEY MICROSOME-1 ANTIBODY (ANTI-LKM-1)", price: 1500.00 },
+        { code: "ASLO", name: "ANTISTREPTOLYSIN O", price: 400.00 },
+        { code: "CULASC", name: "ASCITIC FLUID FOR PYOGENIC CULTURE", price: 600.00 },
+        { code: "CELLASCI", name: "ASCITIC FLUID CELL COUNT BIOCHEMISTRY", price: 500.00 },
+        { code: "SGOT", name: "ASPARTATE AMINO TRANSFERASE (SGOT-AST)", price: 120.00 },
+        { code: "BJP", name: "BENCE JONES PROTEINS", price: 1000.00 },
+        { code: "COVID19", name: "BETA COV & COV-2 VIRAL RNA QUALITATIVE REAL TIME PCR", price: 350.00 },
+        { code: "HCG", name: "BETA HCG", price: 700.00 },
+        { code: "TRIHCG", name: "BETA HCG", price: 700.00 },
+        { code: "BETAIGA", name: "BETA-2-GLYCOPROTEIN 1 IGA", price: 1000.00 },
+        { code: "BEETAIGG", name: "BETA-2-GLYCOPROTEIN 1 IGG", price: 1000.00 },
+        { code: "BETAIGM", name: "BETA-2-GLYCOPROTEIN 1 IGM", price: 1000.00 },
+        { code: "BICAR", name: "BICARBONATES", price: 500.00 },
+        { code: "BSBP", name: "BILE SALTS AND PIGMENTS", price: 120.00 },
+        { code: "BIL", name: "BILIRUBIN TOTAL & DIRECT", price: 150.00 },
+        { code: "HPE", name: "BIOPSY ROUTINE", price: 750.00 },
+        { code: "BTCT", name: "BLEEDING & COAGULATION TIME ROUTINE", price: 120.00 },
+        { code: "BGCONF", name: "BLOOD GROUPING A.B.O & RH CONFIRMATORY", price: 250.00 },
+        { code: "BG", name: "BLOOD GROUPING A.B.O. AND RH TYPE", price: 100.00 },
+        { code: "LACT", name: "BLOOD LACTATE", price: 650.00 },
+        { code: "BOSMO", name: "BLOOD OSMOLALITY", price: 800.00 },
+        { code: "BUN", name: "BLOOD UREA NITROGEN", price: 150.00 },
+        { code: "AFBF", name: "BODY FLUID FOR MYCOBACTERIUM", price: 150.00 },
+        { code: "BMA", name: "BONE MARROW EXAMINATION", price: 400.00 },
+        { code: "BMS", name: "BONE MARROW SMEAR EXAMINATION", price: 400.00 },
+        { code: "CULBRO", name: "BRONCHIAL FLUID FOR PYOGENIC CULTURE", price: 600.00 },
+        { code: "BUNCRE", name: "BUN/CREATININE RATIO", price: 200.00 },
+        { code: "CPEPF", name: "C PEPTIDE (FASTING)", price: 600.00 },
+        { code: "CPEPP", name: "C PEPTIDE (POST PRANDIAL)", price: 600.00 },
+        { code: "CSFLAC", name: "CSF LACTATE", price: 650.00 },
+        { code: "CANCA", name: "C-ANCA", price: 1200.00 },
+        { code: "CRP", name: "C.REACTIVE PROTEIN", price: 400.00 },
+        { code: "CA153", name: "CA 15.3", price: 1200.00 },
+        { code: "CA199", name: "CA-19.9", price: 1200.00 },
+        { code: "CA125", name: "CA-125", price: 900.00 },
+        { code: "CALCITON", name: "CALCITONIN", price: 2000.00 },
+        { code: "CAL", name: "CALCIUM TOTAL", price: 200.00 },
+        { code: "CARBA", name: "CARBAMEZEPINE", price: 1500.00 },
+        { code: "CEA", name: "CARCINOEMBRYONIC ANTIGEN (CEA)", price: 500.00 },
+        { code: "TROPT", name: "CARDIAC TROPONIN T QUALITATIVE", price: 1200.00 },
+        { code: "CERU", name: "CERULOPLASMIN", price: 1000.00 },
+        { code: "PCRCHI", name: "CHIKUNGUNYA DNA DETECTION B", price: 3500.00 },
+        { code: "ECHIKUN", name: "CHIKUNGUNYA IGM ANTIBODY", price: 1200.00 },
+        { code: "CHIKUN", name: "CHIKUUNGUNYA IGG/IGM TEST", price: 900.00 },
+        { code: "CHLAG", name: "CHLAMYDIA ANTIBODY (IGG)", price: 600.00 },
+        { code: "CHLAM", name: "CHLAMYDIA ANTIBODY (IGM)", price: 600.00 },
+        { code: "CHLOF", name: "CHLORIDE (FLUID)", price: 150.00 },
+        { code: "CHLO", name: "CHLORIDES", price: 150.00 },
+        { code: "UCHLO24", name: "CHLORIDES 24 HRS URINE EXCRETION", price: 400.00 },
+        { code: "HDL", name: "CHOLESTEROL HD L", price: 150.00 },
+        { code: "CHO", name: "CHOLESTEROL TOTAL", price: 150.00 },
+        { code: "CRT", name: "CLOT RETRACTION TIME", price: 150.00 },
+        { code: "C3", name: "COMPLEMENT -3", price: 500.00 },
+        { code: "C4", name: "COMPLEMENT -4", price: 500.00 },
+        { code: "C3C4", name: "COMPLEMENT C3 & C4", price: 1000.00 },
+        { code: "CBC", name: "COMPLETE BLOOD COUNT", price: 300.00 },
+        { code: "MINICBC", name: "COMPLETE BLOOD COUNT (MINI)", price: 300.00 },
+        { code: "GRCONJ", name: "CONJUCTIVAL SWAB FOR GRAM STAIN", price: 150.00 },
+        { code: "COD", name: "COOMB'S TEST DIRECT", price: 400.00 },
+        { code: "COI", name: "COOMB'S TEST INDIRECT", price: 400.00 },
+        { code: "CORTIP", name: "CORTISOL (4 PM)", price: 500.00 },
+        { code: "CORTIF", name: "CORTISOL (8 AM)", price: 500.00 },
+        { code: "COVAG", name: "COVID-19 AG FIA", price: 1000.00 },
+        { code: "CPK", name: "CREATINE KINASE (CK)", price: 400.00 },
+        { code: "CPKM", name: "CREATINE KINASE MB CARDIAC FRACTION CK-MB", price: 400.00 },
+        { code: "CREAT", name: "CREATININE", price: 150.00 },
+        { code: "CREC", name: "CREATININE CLEARANCE", price: 350.00 },
+        { code: "CELLCS", name: "CSF CELL COUNT BIOCHEMISTRY", price: 500.00 },
+        { code: "GRCSF", name: "CSF FOR GRAM STAIN", price: 150.00 },
+        { code: "CSFPROT", name: "CSF PROTEIN", price: 150.00 },
+        { code: "CULEXCSF", name: "CULTURE (AEROBIC) & SUSCEPTIBILTY, BODY FLUIDS", price: 600.00 },
+        { code: "CULBLO", name: "CULTURE BACTEC BLOOD", price: 1200.00 },
+        { code: "CULFUN", name: "CULTURE FOR FUNGI", price: 600.00 },
+        { code: "CULPYO", name: "CULTURE FOR PYGNC.ORG. ROUTINE", price: 600.00 },
+        { code: "CULSPU", name: "CULTURE FOR PYGNC.ORGN OF SPUTUM", price: 600.00 },
+        { code: "CULPUS", name: "CULTURE FOR PYGNC.ORGN PUS", price: 600.00 },
+        { code: "CULET", name: "CULTURE FOR PYOGENIC OF E.T.SECRETION", price: 600.00 },
+        { code: "CULCER", name: "CULTURE FOR PYOGENIC ORGANISM OF CERVICAL SWAB", price: 600.00 },
+        { code: "CULCSF", name: "CULTURE FOR PYOGENIC ORGANISM OF CSF", price: 600.00 },
+        { code: "CULSEMEN", name: "CULTURE FOR PYOGENIC ORGANISM OF SEMEN FLUID", price: 600.00 },
+        { code: "CULSWAB", name: "CULTURE FOR PYOGENIC ORGANISM OF SWAB", price: 600.00 },
+        { code: "CULTIP", name: "CULTURE FOR PYOGENIC ORGANISM OF TIP", price: 600.00 },
+        { code: "CULVAG", name: "CULTURE FOR PYOGENIC ORGANISM OF VAGINAL SWAB", price: 600.00 },
+        { code: "CULTB", name: "CULTURE FOR TUBERCULOSIS BY MICRO MGIT", price: 1100.00 },
+        { code: "PLATE", name: "CULTURE PLATE", price: 600.00 },
+        { code: "CYSTI", name: "CYSTICERCOSIS ANTIBODY IGG", price: 2000.00 },
+        { code: "CMVG", name: "CYTOMEGALO VIRUS ANTIBODY IGG", price: 300.00 },
+        { code: "CMVM", name: "CYTOMEGALO VIRUS ANTIBODY IGM", price: 300.00 },
+        { code: "DIMER", name: "D-DIMER QUANTITATIVE", price: 1600.00 },
+        { code: "DENGUEGM", name: "DENGUE FEVER IGM & IGG ANTIBODY TEST", price: 900.00 },
+        { code: "NS1", name: "DENGUE FEVER TEST (NS1)", price: 900.00 },
+        { code: "DENG", name: "DENGUE IGG, EIA, SERUM", price: 500.00 },
+        { code: "DENM", name: "DENGUE IGM, EIA, SERUM", price: 500.00 },
+        { code: "DENNS1", name: "DENGUE NS1 ANTIGEN, EIA. SERUM", price: 800.00 },
+        { code: "DHEA", name: "DHEAS", price: 650.00 },
+        { code: "DLC", name: "DIFFERENTIAL LUCOSYTE COUNT", price: 100.00 },
+        { code: "BPC", name: "DIGITAL BLOOD PRESSURE CHECKUP", price: 50.00 },
+        { code: "DNAFRAG", name: "DNA FRAGMENTATION REPORT", price: 3800.00 },
+        { code: "DOUBLE", name: "DOUBLE MARKER", price: 2500.00 },
+        { code: "DSDNA", name: "DOUBLE ST.DNA", price: 550.00 },
+        { code: "CULEAR", name: "EAR SWAB FOR PYOGENIC CULTURE", price: 600.00 },
+        { code: "ELECT", name: "ELECTROLYTES PANEL", price: 450.00 },
+        { code: "SEP", name: "ELECTROPHORESIS SERUM PROTEINS", price: 1000.00 },
+        { code: "CYTOENDO", name: "ENDOMETRIAL ASPIRATION CYTOLOGY", price: 400.00 },
+        { code: "ENDOIGA", name: "ENDOMYSIUM-IGA ANTIBODIES", price: 1200.00 },
+        { code: "HER2NEU", name: "ER PR & HER2NEU(OS)", price: 4000.00 },
+        { code: "ERPR", name: "ER/PR & HER2NEU", price: 3500.00 },
+        { code: "ESR", name: "ERYTHROCYTE SEDIMENTATION RATE", price: 100.00 },
+        { code: "ERYTHRO", name: "ERYTHROPOIETIN", price: 1800.00 },
+        { code: "EGFR", name: "ESTIMATED GLOMERULAR FILTRATION RATE (EGFR)", price: 600.00 },
+        { code: "E2", name: "ESTRADIOL", price: 500.00 },
+        { code: "E3", name: "ESTRIOL (E3)", price: 900.00 },
+        { code: "ESTRIOLTRIP", name: "ESTRIOL (E3)", price: 900.00 },
+        { code: "EURINE", name: "EXTENDED URINALYSIS TEST", price: 150.00 },
+        { code: "CULEYE", name: "EYE SWAB FOR PYOGENIC CULTURE", price: 600.00 },
+        { code: "FACTOR IX", name: "FACTOR IX", price: 3000.00 },
+        { code: "FACTORVII", name: "FACTOR VII", price: 3500.00 },
+        { code: "FACTOR VIII", name: "FACTOR VIII", price: 3000.00 },
+        { code: "FERIT", name: "FERRITIN QUANTITATIVE", price: 700.00 },
+        { code: "FDP", name: "FIBRINOGEN DEGRADATION PRODUCTS (FDP)", price: 1150.00 },
+        { code: "FIBRO", name: "FIBRINOGEN QUANTITATIVE/SEMIQUANTITATIVE", price: 1150.00 },
+        { code: "FNAC", name: "FINE NEEDLE ASPIRATION CYTOLOGY(SPECIFY)", price: 800.00 },
+        { code: "FNACP", name: "FINE NEEDLE ASPIRATION - PROCEDURE ONLY", price: 800.00 },
+        { code: "INFP", name: "Flu Influenza Panal (H1N1,H3N2, INF A,INF B)", price: 4500.00 },
+        { code: "CELLF", name: "FLUID FOR CELL COUNT BIOCHEMISTRY", price: 500.00 },
+        { code: "FLUIDLDH", name: "FLUID FOR LACTATE DEHYDROGENASE", price: 400.00 },
+        { code: "FLIPASE", name: "FLUID FOR LIPASE", price: 400.00 },
+        { code: "FLUIDPROT", name: "FLUID FOR PROTEIN", price: 150.00 },
+        { code: "CULFLUID", name: "FLUID FOR PYOGENIC CULTURE", price: 600.00 },
+        { code: "FBILI", name: "FLUID FOR TOTAL BILIRUBIN", price: 150.00 },
+        { code: "FLBC", name: "FLUID LIQUID BASED CYTOLOGY", price: 1500.00 },
+        { code: "FPROTEIN", name: "FLUID PROTEIN", price: 150.00 },
+        { code: "FHB", name: "FOETAL HAEMOGLOBIN ASSAY", price: 1000.00 },
+        { code: "FOLIC", name: "FOLIC ACID", price: 1000.00 },
+        { code: "FSH", name: "FOLLICLE STIMULATING HARMONE", price: 350.00 },
+        { code: "FANDROG", name: "FREE ANDROGEN INDEX", price: 2200.00 },
+        { code: "FHCG", name: "FREE BETA HCG", price: 800.00 },
+        { code: "FTHY", name: "FREE THYROID PROFILE", price: 700.00 },
+        { code: "FT4", name: "FREE THYROXINE (FT4)", price: 350.00 },
+        { code: "FT3", name: "FREE TRIIODOTHYRONINE (FT3)", price: 350.00 },
+        { code: "FT4TSH", name: "FT4 AND TSH (SERUM)", price: 550.00 },
+        { code: "G6PD", name: "GLUCOSE 6 PHOSPHATASE DEHYDROGENASE", price: 650.00 },
+        { code: "GLF", name: "GLUCOSE FASTING", price: 60.00 },
+        { code: "GLF&PP2", name: "GLUCOSE FASTING AND PP 2 HOURS", price: 120.00 },
+        { code: "GLPG1", name: "GLUCOSE PG 1 HOURS", price: 60.00 },
+        { code: "GLPG1/2", name: "GLUCOSE POST GLUCOSE 1/2 HOUR", price: 60.00 },
+        { code: "GLPG181/2", name: "GLUCOSE POST GLUCOSE 1&1/2 HOURS", price: 60.00 },
+        { code: "GLPG2", name: "GLUCOSE POST GLUCOSE 2 HOURS", price: 60.00 },
+        { code: "GLP3", name: "GLUCOSE POST GLUCOSE 3 HRS", price: 60.00 },
+        { code: "GLPP2", name: "GLUCOSE POST PRANDIAL 2 HOURS", price: 60.00 },
+        { code: "GLR", name: "GLUCOSE RANDOM", price: 60.00 },
+        { code: "GTT", name: "GLUCOSE TOLERANCE TEST", price: 350.00 },
+        { code: "HPYLORI", name: "H.PYLORI RAPID ANTIBODIES TEST", price: 800.00 },
+        { code: "H1N1", name: "H1N1 (SWINE FLU) PCR, SWAB", price: 3000.00 },
+        { code: "HB", name: "HAEMOGLOBIN", price: 100.00 },
+        { code: "HBPCV", name: "HAEMOGLOBIN $ HEMATOCRIT", price: 150.00 },
+        { code: "HBA1C", name: "HAEMOGLOBIN GLYCOSYLATED BLOOD (HBA1C)", price: 500.00 },
+        { code: "CBCESR", name: "HAEMOGRAM (CBC+ESR)", price: 350.00 },
+        { code: "HANG", name: "HANGING DROP PREPRATION OF STOOL", price: 150.00 },
+        { code: "HBVQUALIT", name: "HBV DANA QALITATIVE", price: 3000.00 },
+        { code: "PCV", name: "HEMATOCRIT", price: 100.00 },
+        { code: "HAVG", name: "HEPATITIS A (HAV) ANTIBODY IGG", price: 700.00 },
+        { code: "HAVM", name: "HEPATITIS A ANTIBODY IGM", price: 600.00 },
+        { code: "HBCT", name: "HEPATITIS B CORE ANTIBODY (TOTAL)", price: 700.00 },
+        { code: "HBEAB", name: "HEPATITIS B ENV ANTIBODY", price: 600.00 },
+        { code: "HBEAG", name: "HEPATITIS B ENV ANTIGEN", price: 600.00 },
+        { code: "HBSAGAB", name: "HEPATITIS B FOLLOW-UP PROFILE (HBSAG AND HBSAB", price: 1200.00 },
+        { code: "HBSAB", name: "HEPATITIS B SURFACE ANTIBODY", price: 600.00 },
+        { code: "AUS", name: "HEPATITIS B SURFACE ANTIGEN AUSTRALIA ANTIGEN", price: 350.00 },
+        { code: "HBVDNA", name: "HEPATITIS B VIRUS DNA, QUANTITATIVE", price: 6000.00 },
+        { code: "HCVM", name: "HEPATITIS C (HCV) ANTIBODY IGM", price: 1500.00 },
+        { code: "HCV", name: "HEPATITIS C (HCV) ANTIBODY TOTAL", price: 600.00 },
+        { code: "HEVM", name: "HEPATITIS E ANTIBODY IGM", price: 750.00 },
+        { code: "HSVG", name: "HERPES 1&2 ANTIBODY IGG", price: 300.00 },
+        { code: "HSVM", name: "HERPES 1&2 ANTIBODY IGM", price: 300.00 },
+        { code: "HSV2IGG", name: "HERPES SIMPLEX VIRUS 2 ANTIBODY IGG", price: 400.00 },
+        { code: "HSVM2", name: "HERPES SIMPLEX VIRUS 2 ANTIBODY IGM", price: 400.00 },
+        { code: "HEVG", name: "HEV (HEPATITIS E VIRUS) - IGG", price: 800.00 },
+        { code: "HIV", name: "HIV AG/AB COMBO", price: 400.00 },
+        { code: "HIVWB", name: "HIV FOR WESTERN BLOT", price: 2200.00 },
+        { code: "HIVP24", name: "HIV-P24", price: 1000.00 },
+        { code: "HOMA", name: "HOMEOSTATIC MODEL ASSESSMENT(HOMA)", price: 950.00 },
+        { code: "HSCRP", name: "HSCRP", price: 600.00 },
+        { code: "BDG", name: "HUMAN BDG(BETA-D-GLUCAN)", price: 5000.00 },
+        { code: "CMVPCR", name: "HUMAN CYTOMEGALOVIRUS (HCMV) DNA QUANTIFICATION", price: 4000.00 },
+        { code: "HGHF", name: "HUMAN GROWTH HORMONE (BASAL)", price: 500.00 },
+        { code: "HGHP", name: "HUMAN GROWTH HORMONE WITH STIMULATION", price: 500.00 },
+        { code: "IPLTF", name: "IMMATURE PLATELET FRACTION", price: 300.00 },
+        { code: "MARKER", name: "IMMUNO CYTO MARKER(S) ON DEMAND", price: 5000.00 },
+        { code: "IHC", name: "IMMUNO CYTO MARKER(S) ON DEMAND(DR.ANITA)", price: 14000.00 },
+        { code: "IGA", name: "IMMUNOGLOBULIN A (IGA)", price: 500.00 },
+        { code: "IGE", name: "IMMUNOGLOBULIN E (IGE)", price: 600.00 },
+        { code: "IGG", name: "IMMUNOGLOBULIN G (IGG)", price: 500.00 },
+        { code: "IGM", name: "IMMUNOGLOBULIN M (IGM)", price: 500.00 },
+        { code: "INK", name: "INDIA INK PREPRATION", price: 150.00 },
+        { code: "IMN", name: "INFECTIOUS MONONUCLEOSIS/PAUL BUNNEL TEST", price: 500.00 },
+        { code: "H3N2", name: "Influenza A (H3N2) Variant Virus", price: 3500.00 },
+        { code: "IRP", name: "Influenza Respiratory Panal(H1N1, H3N2, INF A,INF B.RSV A.RSV B)", price: 5000.00 },
+        { code: "INHIBINA", name: "INHIBIN A", price: 1300.00 },
+        { code: "INSE", name: "INSULIN (FASTING)", price: 500.00 },
+        { code: "INSP", name: "INSULIN (POST PRANDIAL)", price: 500.00 },
+        { code: "IGF1", name: "INSULIN LIKE GROWTH FACTOR- 1", price: 2000.00 },
+        { code: "INSR", name: "INSULIN RANDOM", price: 500.00 },
+        { code: "IL6", name: "INTERLEUKIN-6(IL6)", price: 2600.00 },
+        { code: "IOCA", name: "IONIC CALCIUM", price: 350.00 },
+        { code: "IRN", name: "IRON", price: 250.00 },
+        { code: "ITIBC", name: "IRON AND IRON-BINDING CAPICITY TOTAL", price: 500.00 },
+        { code: "ISSUESLIDE", name: "ISSUE SLIDE", price: 100.00 },
+        { code: "JO-1", name: "JO-1 ANTIBODY IGG", price: 1500.00 },
+        { code: "LEC", name: "LE. CELL TEST", price: 400.00 },
+        { code: "LDH", name: "LACTATE DEHYDROGENASE", price: 400.00 },
+        { code: "LAPS", name: "LAP SCORE", price: 1000.00 },
+        { code: "LDL", name: "LDL CHOLESTROL", price: 300.00 },
+        { code: "LEPTOGM", name: "LEPTOSPIRA IGG+IGGM", price: 2400.00 },
+        { code: "LIPASE", name: "LIPASE", price: 400.00 },
+        { code: "LIPID", name: "LIPID PROFILE PANEL", price: 500.00 },
+        { code: "LIPSCR", name: "LIPID SCREEN, SERUM", price: 0.00 },
+        { code: "PAPL", name: "LIQUID PAP SMEAR", price: 1500.00 },
+        { code: "LITH", name: "LITHIUM", price: 800.00 },
+        { code: "LFT", name: "LIVER FUNCTION TEST (LFT)", price: 650.00 },
+        { code: "LUPUS", name: "LUPUS ANTICOAGULANT BY DRVVT", price: 1100.00 },
+        { code: "LH", name: "LUTEINIZING HORMONE", price: 350.00 },
+        { code: "MAG", name: "MAGNESIUM", price: 350.00 },
+        { code: "MP", name: "MALARIAL PARASITES", price: 200.00 },
+        { code: "MALIG", name: "MALIGNANT CYTOLOGY", price: 400.00 },
+        { code: "MT", name: "MANTOUX TEST", price: 150.00 },
+        { code: "MAL", name: "MICROALBUMINURIA", price: 400.00 },
+        { code: "MICRO", name: "MICROFILARIA", price: 400.00 },
+        { code: "MTBPCR", name: "MYCOBACTERIUM TUBERCULOSIS (MTB) DNA", price: 2000.00 },
+        { code: "BNP", name: "N-TERMINAL PRO-TYPE NATRIURETIC PEPTIDE", price: 2500.00 },
+        { code: "NASM", name: "NASAL SMEAR", price: 150.00 },
+        { code: "UOCCULT", name: "OCCULT BLOOD (URINE)", price: 100.00 },
+        { code: "OCCULTS", name: "OCCULT BLOOD (STOOL)", price: 150.00 },
+        { code: "OFT", name: "OSMOTIC FRAGILITY TEST. RBC FRAGILITY TEST", price: 400.00 },
+        { code: "PANCA", name: "P-ANCA", price: 1200.00 },
+        { code: "PAP", name: "PAP SMEAR", price: 500.00 },
+        { code: "PAPPA", name: "PAPPA", price: 1800.00 },
+        { code: "PARIET", name: "PARIETAL CELL ANTIBODY IMMUNOFLUORESCENCE", price: 2500.00 },
+        { code: "PBF", name: "PBF EXAMINATION", price: 250.00 },
+        { code: "PCRHLB27", name: "PCR HLB27", price: 2500.00 },
+        { code: "CELLPER", name: "PERICARDIAL FLUID CELL COUNT BIOCHEMISTRY", price: 500.00 },
+        { code: "CULPER", name: "PERICARDIAL FLUID FOR PYOGENIC CULTURE", price: 600.00 },
+        { code: "CULPERT", name: "PERITONIL FLUID FOR PYOGENIC CULTURE/SENSITIVITY", price: 600.00 },
+        { code: "PH", name: "PH ESTIMATION(STOOL)", price: 50.00 },
+        { code: "PHENOB", name: "PHENOBARBITONE", price: 1500.00 },
+        { code: "PHENY", name: "PHENYTOIN", price: 1000.00 },
+        { code: "ALK", name: "PHOSPHATASE ALKALINE", price: 120.00 },
+        { code: "APLAGM", name: "PHOSPHOLIPID ANTIBODIES (IGM & IGG)", price: 1000.00 },
+        { code: "PHOS", name: "PHOSPHOROUS INORGANIC", price: 150.00 },
+        { code: "ACTH", name: "PLASMA ACTH", price: 1350.00 },
+        { code: "FLUIDCHO", name: "PLEURAL FLUID FOR CHOLESTROL", price: 100.00 },
+        { code: "CELLP", name: "PLEURAL FLUID FOR CELL COUNT BIOCHEMISTRY", price: 500.00 },
+        { code: "CULPLEU", name: "PLEURAL FLUID FOR PYOGENIC CULTURE", price: 600.00 },
+        { code: "POSP", name: "POLYCYSTIC OVARIAN SYNDROME PANEL", price: 3500.00 },
+        { code: "POT", name: "POTASSIUM", price: 150.00 },
+        { code: "PREG", name: "PREGNANCY TEST QUALITATIVE", price: 150.00 },
+        { code: "PROC", name: "PRO-CALCITONIN", price: 2600.00 },
+        { code: "PROG", name: "PROGESTERONE", price: 500.00 },
+        { code: "PRL", name: "PROLACTIN", price: 350.00 },
+        { code: "PSA", name: "PROSTATE SPECIFIC ANTIGEN (PSA) TOTAL", price: 500.00 },
+        { code: "PSAF", name: "PROSTATE SPECIFIC ANTIGEN (PSA) FREE", price: 1000.00 },
+        { code: "PROT", name: "PROTEINS TOTAL", price: 150.00 },
+        { code: "PT", name: "PROTHROMBIN TIME (QUICK-S ONE STAGE)", price: 250.00 },
+        { code: "PSEUDOCH", name: "PSEUDO CHOLINESTERASE", price: 1000.00 },
+        { code: "PTH", name: "PTH INTACT", price: 900.00 },
+        { code: "ANAEROPUS", name: "PUS FOR ANAEROBIC CULTURE BY BACTEC METHOD", price: 1200.00 },
+        { code: "GRPUS", name: "PUS FOR GRAM SATIN", price: 150.00 },
+        { code: "AFBP", name: "PUS FOR MYCOBACTERIUM TUBERCULOSIS", price: 150.00 },
+        { code: "QUAD", name: "QUADRUPLE MARKER", price: 3300.00 },
+        { code: "TBPLUS", name: "QUANTIFERON TB PLUS", price: 3500.00 },
+        { code: "RAPIDHBSAG", name: "RAPID HBSAG HEPATITIS B S ANTIGEN", price: 350.00 },
+        { code: "RAPIDHIV", name: "RAPID HIV 1-2 ANTIBODY", price: 400.00 },
+        { code: "PLDH", name: "RAPID MALARIA TEST", price: 300.00 },
+        { code: "REDU", name: "REDUCING SUBSTANCES", price: 70.00 },
+        { code: "UREDU", name: "REDUCING SUGARS INCLUDING GLUCOSE", price: 100.00 },
+        { code: "RFT", name: "RENAL/KIDNEY FUNCTION TEST", price: 700.00 },
+        { code: "RETI", name: "RETICULOCYTE COUNT", price: 250.00 },
+        { code: "RHAB", name: "RH ANTIBODY TITRE", price: 350.00 },
+        { code: "RA", name: "RHEUMATOID FACTOR SERUM", price: 400.00 },
+        { code: "RNPSM", name: "RNP SM ANTIBODY IGG", price: 1500.00 },
+        { code: "FRUCTO", name: "ROUTINE EXAM. OF FRUCTOSE IN SEMINAL FLUID", price: 500.00 },
+        { code: "STOOLR", name: "ROUTINE EXAMINATION- STOOL", price: 150.00 },
+        { code: "URINE", name: "ROUTINE EXAMINATION- URINE", price: 150.00 },
+        { code: "SEMEN", name: "ROUTINE EXAMINATION OF SEMINAL FLUID", price: 150.00 },
+        { code: "RUBEG", name: "RUBELLA ANTIBODY IGG", price: 300.00 },
+        { code: "RUBEM", name: "RUBELLA ANTIBODY IGM", price: 300.00 },
+        { code: "SAAG", name: "SAAG RATIO", price: 300.00 },
+        { code: "TYPHI", name: "SALMONELLA TYPHI", price: 500.00 },
+        { code: "COVQUAN", name: "SARS-COV-2 IGG II QUANTITATIVE", price: 1500.00 },
+        { code: "ESTM", name: "SCRUB TYPHUS ANTIBODY IGM", price: 1000.00 },
+        { code: "SCRUBGM", name: "SCRUB TYPHUS ANTIBODY TEST", price: 1000.00 },
+        { code: "KKKKK", name: "SCRUB TYPHUS IGG, IGM & IGA ANTIBODY", price: 1000.00 },
+        { code: "COPER", name: "SERUM COPPER", price: 700.00 },
+        { code: "HOMO1", name: "SERUM HOMOCYSTEINE", price: 1400.00 },
+        { code: "SHBG", name: "SEX HORMONE BINDING GLOBULIN (SHBG)", price: 1500.00 },
+        { code: "SICK", name: "SICKLE CELL TEST", price: 200.00 },
+        { code: "SMIGG", name: "SM ANTIBODY IGG", price: 3000.00 },
+        { code: "SMEAR", name: "SMEAR ENT HISTOLYTIC", price: 150.00 },
+        { code: "AFBL", name: "SMEAR FOR MYCOBACTM.LEPRAE", price: 150.00 },
+        { code: "CANDI", name: "SMEAR FOR CANDIDA", price: 150.00 },
+        { code: "ALBERT", name: "SMEAR FOR CORYNEBACTERIUM DIPHTHERIA", price: 150.00 },
+        { code: "GRAM", name: "SMEAR FOR GRAM STAIN", price: 150.00 },
+        { code: "HYDA", name: "SMEAR FOR HYDATID CYST", price: 150.00 },
+        { code: "KLB", name: "SMEAR FOR KLB STAIN", price: 150.00 },
+        { code: "KOH", name: "SMEAR FOR KOH MOUNT", price: 150.00 },
+        { code: "SMEARLEIS", name: "SMEAR FOR LEISHMANIA", price: 150.00 },
+        { code: "TRICHO", name: "SMEAR FOR TRICHOMONAS VAGINALIS", price: 200.00 },
+        { code: "LEISH", name: "SMEAR OF OTHER STAIN", price: 150.00 },
+        { code: "SOD", name: "SODIUM", price: 150.00 },
+        { code: "USODIUM", name: "SODIUM QUANTITATIVE", price: 150.00 },
+        { code: "USPG", name: "SPECIFIC GRAVITY", price: 100.00 },
+        { code: "SUUREA", name: "SPOT URINARY UREA", price: 150.00 },
+        { code: "SUCA", name: "SPOT URINARY CALCIUM", price: 150.00 },
+        { code: "UCCR", name: "SPOT URINARY CALCIUM CREATININE RATIO", price: 300.00 },
+        { code: "SUCRE", name: "SPOT URINARY CREATININE", price: 150.00 },
+        { code: "SUPROTEIN", name: "SPOT URINARY PROTEIN", price: 200.00 },
+        { code: "SUPCR", name: "SPOT URINARY PROTEIN/ CREATININE", price: 250.00 },
+        { code: "UELECTRO", name: "SPOT URINE ELECTOLYTES", price: 400.00 },
+        { code: "UMPS", name: "SPOT URINE MUCOPOLYSACCHARIDES SCREEN QUALITATIVE", price: 600.00 },
+        { code: "SUPHOS", name: "SPOT URINE PHOPHOROUS", price: 150.00 },
+        { code: "SUURICACID", name: "SPOT URINE URIC ACID", price: 150.00 },
+        { code: "GRSPUTUM", name: "SPUTUM FOR GRAM STAIN", price: 150.00 },
+        { code: "AFBS", name: "SPUTUM FOR MYCOBACTERIUM TUBERCULOSIS", price: 150.00 },
+        { code: "SSA-RO", name: "SSARO (SOLUBLE SUBSTANCE A IGG", price: 1750.00 },
+        { code: "SSB", name: "SSB-LA (SOLUBLE SUBSTANCE BIGG", price: 1750.00 },
+        { code: "STERCO", name: "STERCOBILINOGEN SEMI- QUANTITATIVE", price: 100.00 },
+        { code: "FSTONE", name: "STONE ANALYSIS BY FTIR ON SPECTRUM2", price: 1000.00 },
+        { code: "CULSTOOL", name: "STOOL CULTURE FOR PYOGENIC ORGANISM", price: 600.00 },
+        { code: "FAT", name: "STOOL FAT GLOBULIN", price: 100.00 },
+        { code: "ROTA", name: "STOOL FOR ROTA VIRUS", price: 900.00 },
+        { code: "SHPYL", name: "STOOL H.PYLORI ANTIGEN", price: 1600.00 },
+        { code: "CULSYNOV", name: "SYNOVAIL FLUID FOR PYOGENIC CULTURE/SENSITIVITY", price: 600.00 },
+        { code: "CELLSY", name: "SYNOVIAL FLUID CELLCOUNT BIOCHEMISTRY", price: 500.00 },
+        { code: "T4TSH", name: "T4 TOTAL & TSH", price: 0.00 },
+        { code: "TBF", name: "TB QUANTI FERON", price: 2500.00 },
+        { code: "TBPLATINU", name: "TB PLATINUM IGRA, BLOOD", price: 2500.00 },
+        { code: "TESTO", name: "TESTOSTERONE", price: 500.00 },
+        { code: "TESTOF", name: "TESTOSTERONE FREE", price: 1000.00 },
+        { code: "CULTHR", name: "THROAT SWAB FOR PYOGENIC CULTURE", price: 600.00 },
+        { code: "STG", name: "THYROGLOBULIN", price: 1000.00 },
+        { code: "T4", name: "THYROID-THYROXINE (T4)", price: 200.00 },
+        { code: "TPO", name: "THYROID PEROXIDASE ANTIBODIES (TPO)", price: 650.00 },
+        { code: "THY", name: "THYROID PROFILE", price: 500.00 },
+        { code: "CORTSH", name: "THYROID STIMULATING HORMONE (TSH)", price: 200.00 },
+        { code: "TSH", name: "THYROID STIMULATING HORMONE (TSH)", price: 200.00 },
+        { code: "THYTG", name: "THYROID THYROGLOBULIN", price: 650.00 },
+        { code: "T3", name: "THYROID-TRIIODOTHYRONINE T3", price: 200.00 },
+        { code: "TIBC", name: "TIBC", price: 300.00 },
+        { code: "TTG", name: "TISSUE TRANSGLUTAMINASE (TTG)", price: 1000.00 },
+        { code: "TDLC", name: "TLC AND DLC", price: 200.00 },
+        { code: "TNF", name: "TNF ALPHA (TUMOUR NECROSIS FACTOR", price: 4500.00 },
+        { code: "TORCH10", name: "TORCH 10 PARAMETER", price: 2800.00 },
+        { code: "TORGM", name: "TORCH 8 PARAMETER", price: 2000.00 },
+        { code: "TORCHG", name: "TORCH IGG", price: 1000.00 },
+        { code: "TORCHG5", name: "TORCH IGG 5", price: 1400.00 },
+        { code: "TORCHM", name: "TORCH IGM", price: 1000.00 },
+        { code: "TORCHM5", name: "TORCH IGM 5", price: 1400.00 },
+        { code: "TEC", name: "TOTAL EOSINOPHIL COUNT", price: 100.00 },
+        { code: "TLC", name: "TOTAL LEUCOCYTE COUNT", price: 100.00 },
+        { code: "PLT", name: "TOTAL PLATELET COUNT", price: 100.00 },
+        { code: "TOXOG", name: "TOXOPLASMA ANTIBODY IGG", price: 300.00 },
+        { code: "TOXOM", name: "TOXOPLASMA ANTIBODY IGM", price: 300.00 },
+        { code: "TRANS", name: "TRANSFERIN", price: 600.00 },
+        { code: "TRANSATUR", name: "TRANSFERRIN SATURATION", price: 800.00 },
+        { code: "TPHA", name: "TREPONEMA PALLIDUM (SYPHILIS-TP) TEST", price: 500.00 },
+        { code: "TG", name: "TRIGLYCERIDES", price: 150.00 },
+        { code: "TRIP", name: "TRIPLE TEST", price: 2500.00 },
+        { code: "TROPTHS", name: "TROPONINTHS QUANTITATIVE", price: 1200.00 },
+        { code: "TROPIHS", name: "TROPONIN-I HIGH SENSITIVE", price: 1200.00 },
+        { code: "GENE EXPERT", name: "TRUE NAAT TB DNA Detection with Rifampicin Sensitivity", price: 3500.00 },
+        { code: "UTSH", name: "TSH (ULTRASENSITIVE)", price: 200.00 },
+        { code: "CULSU", name: "UMBLICAL SWAB FOR PYOGENIC CULTURE", price: 600.00 },
+        { code: "UREA", name: "UREA", price: 150.00 },
+        { code: "UNITRO", name: "UREA NITROGEN QUANTITATIVE", price: 150.00 },
+        { code: "URIC", name: "URIC ACID", price: 150.00 },
+        { code: "SUCHLO", name: "URINARY CHLORIDE RANDOM (SPOT)", price: 150.00 },
+        { code: "UELECT", name: "URINARY ELECTROLYTES", price: 400.00 },
+        { code: "UPOT", name: "URINARY POTASSIUM", price: 150.00 },
+        { code: "USOD", name: "URINARY SODIUM RANDOM (SPOT)", price: 150.00 },
+        { code: "UHCG", name: "URINE BETA HCG", price: 600.00 },
+        { code: "UCOTININE", name: "URINE COTININE", price: 600.00 },
+        { code: "CULURI", name: "URINE CULTURE FOR PYOGENIC ORGANISM", price: 600.00 },
+        { code: "UFAT", name: "URINE FAT QUALITATIVE", price: 100.00 },
+        { code: "CHYLOM", name: "URINE FOR CHYLOMICRONS", price: 250.00 },
+        { code: "KETONE", name: "URINE FOR KETONE BODIES", price: 70.00 },
+        { code: "UOS", name: "URINE FOR OSMOLALITY TEST", price: 800.00 },
+        { code: "USF", name: "URINE GLUCOSE (FASTING)", price: 60.00 },
+        { code: "UHB", name: "URINE HAEMOGLOBIN", price: 100.00 },
+        { code: "UMAG", name: "URINE MAGNESIUM", price: 350.00 },
+        { code: "UPORPH", name: "URINE PORPHOBILINOGEN", price: 250.00 },
+        { code: "REDURINE", name: "URINE REDUCING SUBSTANCE", price: 70.00 },
+        { code: "USP2HRS", name: "URINE SUGAR POST PRANDIAL 2 HOURS", price: 60.00 },
+        { code: "USR", name: "URINE SUGAR RANDAM", price: 60.00 },
+        { code: "UROB", name: "URINE UROBILONOGEN", price: 200.00 },
+        { code: "CSFVDRL", name: "VDRL TEST CSF", price: 200.00 },
+        { code: "VDRLS", name: "VDRL TEST SERUM", price: 300.00 },
+        { code: "VEC", name: "VACUOLATED EOSINOPHIL COUNT", price: 100.00 },
+        { code: "VALPO", name: "VALPROIC ACID", price: 1000.00 },
+        { code: "B12", name: "VIT-B12", price: 800.00 },
+        { code: "WIDALT", name: "WIDAL (TUBE DILUTION)", price: 200.00 },
+        { code: "SWIDAL", name: "WIDAL SLIDE METHOD", price: 200.00 },
+        { code: "CULWOUND", name: "WOUND SWAB FOR PYOGENIC CULTURE", price: 600.00 },
+        { code: "GGT", name: "Y GLUTAMYL TRANSFERASE", price: 350.00 }
+    ];
 
-            // Add default starter item for convenience
-            addTestToBill("PDU Value Health Package (11 Profiles)", 2499);
-        };
+    let activeTests = [];
 
-        // Master list of tests and packages
-        const masterTests = [
-            { name: "PDU Value Health Package (11 Profiles)", price: 2499 },
-            { name: "PDU FIT - 01 Essential Vital", price: 899 },
-            { name: "PDU FIT - 02 Comprehensive Care", price: 1399 },
-            { name: "PDU FIT - 03 Advanced Health B12", price: 1699 },
-            { name: "PDU FIT - 04 Advanced Health Vit-D", price: 1999 },
-            { name: "Complete Blood Count (CBC) Test", price: 300 },
-            { name: "Thyroid Profile Total (T3/T4/TSH)", price: 350 },
-            { name: "Thyroid Profile Free (FT3/FT4/TSH)", price: 750 },
-            { name: "Lipid Profile Test", price: 500 },
-            { name: "Liver Function Test (LFT)", price: 600 },
-            { name: "Kidney Function Test (KFT)", price: 600 },
-            { name: "HBA1C Blood Test", price: 450 },
-            { name: "Vitamin D 25-Hydroxy Test", price: 1000 },
-            { name: "Vitamin B12 Blood Test", price: 800 },
-            { name: "Blood Sugar Fasting & PP", price: 150 },
-            { name: "Urine Routine & Microscopic", price: 150 },
-            { name: "Absolute Eosinophil Count (AEC) Test", price: 100 },
-            { name: "ESR Blood Test", price: 100 },
-            { name: "Blood Group & RH Factor Test", price: 150 },
-            { name: "Serum Iron Test", price: 400 },
-            { name: "Iron Studies Test", price: 800 },
-            { name: "Fever Profile-Basic", price: 1000 },
-            { name: "Fever Profile Extensive", price: 1600 }
-        ];
+    function handleLogin() {
+        const uId = document.getElementById('userId').value.trim();
+        const pass = document.getElementById('password').value.trim();
+        
+        if (uId === "PDUSACHIN" && pass === "773302") {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('appContainer').style.display = 'block';
+            initializeNewReceipt();
+            setLiveDateTime();
+        } else {
+            document.getElementById('errorMsg').style.display = 'block';
+        }
+    }
 
-        function filterCounterTests() {
-            const query = document.getElementById('counterSearchInput').value.toLowerCase().trim();
-            const box = document.getElementById('searchSuggestions');
-            box.innerHTML = '';
-            
-            if (query.length === 0) {
-                box.style.display = 'none';
-                return;
-            }
+    function handleLogout() {
+        document.getElementById('appContainer').style.display = 'none';
+        document.getElementById('loginScreen').style.display = 'block';
+        document.getElementById('userId').value = '';
+        document.getElementById('password').value = '';
+        document.getElementById('errorMsg').style.display = 'none';
+    }
 
-            const matches = masterTests.filter(t => t.name.toLowerCase().includes(query));
-            if (matches.length === 0) {
-                box.style.display = 'none';
-                return;
-            }
+    function getNextSeriesNumber() {
+        let lastNum = localStorage.getItem('pdu_last_receipt_num');
+        let nextNum = lastNum ? parseInt(lastNum) + 1 : 654;
+        localStorage.setItem('pdu_last_receipt_num', nextNum);
+        return "PDU202600" + String(nextNum).padStart(3, '0');
+    }
 
-            box.style.display = 'block';
-            matches.forEach(item => {
+    function initializeNewReceipt() {
+        const nextCode = getNextSeriesNumber();
+        document.getElementById('labCode').value = nextCode;
+        document.getElementById('receiptNo').value = nextCode;
+        
+        document.getElementById('patientName').value = '';
+        document.getElementById('ageSex').value = '';
+        document.getElementById('contactNo').value = '';
+        document.getElementById('remark').value = '';
+        document.getElementById('visitingCharges').value = '0.00';
+        document.getElementById('discountAmount').value = '0.00';
+        document.getElementById('paidAmount').value = '0.00';
+        
+        activeTests = [];
+        renderTable();
+    }
+
+    function syncLabAndReceipt(val) {
+        document.getElementById('labCode').value = val;
+        document.getElementById('receiptNo').value = val;
+    }
+
+    function setLiveDateTime() {
+        const now = new Date();
+        const day = String(now.getDate()).padStart(2, '0');
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const year = now.getFullYear();
+        
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        
+        const formattedDateTime = `${day}:${month}:${year}  ${hours}:${minutes}:${seconds}`;
+        const dateInput = document.getElementById('receiptDate');
+        if(dateInput) dateInput.value = formattedDateTime;
+        updateDocumentTitle();
+    }
+
+    function updateDocumentTitle() {
+        const patientNameInput = document.getElementById('patientName');
+        const dateInput = document.getElementById('receiptDate');
+        if(!patientNameInput || !dateInput) return;
+        
+        const patientName = patientNameInput.value.trim() || "Patient";
+        const dateStr = dateInput.value.replace(/[:\s]+/g, '-');
+        document.title = `${patientName}_${dateStr}`;
+    }
+
+    function handlePrint() {
+        updateDocumentTitle();
+        window.print();
+        setTimeout(() => {
+            initializeNewReceipt();
+        }, 1000);
+    }
+
+    function renderTable() {
+        const tbody = document.getElementById('testTableBody');
+        if(!tbody) return;
+        tbody.innerHTML = '';
+        
+        if(activeTests.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #777; padding: 12px;">No tests added yet. Use the search bar above to add tests.</td></tr>`;
+        }
+
+        activeTests.forEach((test, index) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${test.code}</td>
+                <td>${test.name}</td>
+                <td class="num"><input type="number" value="${test.price.toFixed(2)}" oninput="updatePrice(${index}, this.value)" style="width: 90px; text-align: right;"></td>
+                <td class="num"><input type="number" value="${test.discount.toFixed(2)}" oninput="updateDiscount(${index}, this.value)" style="width: 70px; text-align: right;"></td>
+                <td class="no-print" style="text-align: center;"><button class="btn btn-danger" onclick="removeTest(${index})">X</button></td>
+            `;
+            tbody.appendChild(tr);
+        });
+        calculateTotals();
+    }
+
+    function updatePrice(index, val) {
+        activeTests[index].price = parseFloat(val) || 0;
+        calculateTotals();
+    }
+
+    function updateDiscount(index, val) {
+        activeTests[index].discount = parseFloat(val) || 0;
+        calculateTotals();
+    }
+
+    function removeTest(index) {
+        activeTests.splice(index, 1);
+        renderTable();
+    }
+
+    function filterTests() {
+        const query = document.getElementById('testSearch').value.toLowerCase();
+        const suggestionsBox = document.getElementById('suggestions');
+        suggestionsBox.innerHTML = '';
+
+        if (query.length === 0) {
+            suggestionsBox.style.display = 'none';
+            return;
+        }
+
+        const filtered = testCatalog.filter(t => 
+            t.name.toLowerCase().includes(query) || t.code.toLowerCase().includes(query)
+        );
+
+        if (filtered.length > 0) {
+            suggestionsBox.style.display = 'block';
+            filtered.forEach(test => {
                 const div = document.createElement('div');
                 div.className = 'suggestion-item';
-                div.innerHTML = `<span>${item.name}</span><strong>₹${item.price}</strong>`;
-                div.onclick = () => addTestToBill(item.name, item.price);
-                box.appendChild(div);
+                div.innerHTML = `<strong>${test.code}</strong> - ${test.name} (MRP: ₹${test.price})`;
+                div.onclick = () => addTestToBill(test);
+                suggestionsBox.appendChild(div);
             });
+        } else {
+            suggestionsBox.style.display = 'none';
         }
+    }
 
-        function addTestToBill(name, price) {
-            const tbody = document.getElementById('billingTableBody');
-            const row = tbody.insertRow();
-            
-            row.innerHTML = `
-                <td class="row-index"></td>
-                <td style="font-weight: 500;">${name}</td>
-                <td>₹${price}</td>
-                <td>
-                    <input type="number" class="discount-input" value="0" min="0" max="${price}" oninput="updateCalculations()">
-                </td>
-                <td class="net-col" style="font-weight: 600;">₹${price}</td>
-                <td class="print-hide"><button class="btn-delete-row" onclick="removeRow(this)"><i class="fas fa-times"></i></button></td>
-            `;
-            
-            document.getElementById('counterSearchInput').value = '';
-            document.getElementById('searchSuggestions').style.display = 'none';
-            updateRowNumbers();
-            updateCalculations();
+    function addTestToBill(test) {
+        const exists = activeTests.find(t => t.code === test.code);
+        if (!exists) {
+            activeTests.push({ ...test, discount: 0.00 });
+            renderTable();
         }
+        document.getElementById('testSearch').value = '';
+        document.getElementById('suggestions').style.display = 'none';
+    }
 
-        function removeRow(btn) {
-            const row = btn.closest('tr');
-            row.remove();
-            updateRowNumbers();
-            updateCalculations();
-        }
+    function calculateTotals() {
+        let total = 0;
+        activeTests.forEach(t => {
+            total += (t.price - t.discount);
+        });
+
+        const visiting = parseFloat(document.getElementById('visitingCharges').value) || 0;
+        const discountExtra = parseFloat(document.getElementById('discountAmount').value) || 0;
+        const paid = parseFloat(document.getElementById('paidAmount').value) || 0;
+
+        const net = total + visiting - discountExtra;
+        const balance = net - paid;
+
+        document.getElementById('totalBillAmount').innerText = net.toFixed(2);
+        document.getElementById('netAmount').innerText = net.toFixed(2);
+        document.getElementById('balanceAmount').innerText = balance.toFixed(2);
+
+        document.getElementById('amountInWords').innerText = convertNumberToWords(Math.round(net));
+    }
+
+    function convertNumberToWords(num) {
+        if (num <= 0) return 'Zero';
         
-        function updateRowNumbers() {
-            const rows = document.getElementById('billingTableBody').rows;
-            for (let i = 0; i < rows.length; i++) {
-                rows[i].querySelector('.row-index').innerText = i + 1;
-            }
+        const a = ['', 'One ', 'Two ', 'Three ', 'Four ', 'Five ', 'Six ', 'Seven ', 'Eight ', 'Nine ', 'Ten ', 'Eleven ', 'Twelve ', 'Thirteen ', 'Fourteen ', 'Fifteen ', 'Sixteen ', 'Seventeen ', 'Eighteen ', 'Nineteen '];
+        const b = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+        function getWords(n) {
+            if (n < 20) return a[n];
+            if (n < 100) return b[Math.floor(n / 10)] + (n % 10 !== 0 ? ' ' + a[n % 10] : '');
+            if (n < 1000) return a[Math.floor(n / 100)] + 'Hundred ' + (n % 100 !== 0 ? 'and ' + getWords(n % 100) : '');
+            if (n < 100000) return getWords(Math.floor(n / 1000)) + 'Thousand ' + (n % 1000 !== 0 ? getWords(n % 1000) : '');
+            if (n < 10000000) return getWords(Math.floor(n / 100000)) + 'Lakh ' + (n % 100000 !== 0 ? getWords(n % 100000) : '');
+            return getWords(Math.floor(n / 10000000)) + 'Crore ' + (n % 10000000 !== 0 ? getWords(n % 10000000) : '');
         }
 
-        function updateCalculations() {
-            const rows = document.getElementById('billingTableBody').rows;
-            let gross = 0;
-            let totalDisc = 0;
+        return getWords(num).trim();
+    }
 
-            for (let i = 0; i < rows.length; i++) {
-                const priceText = rows[i].cells[2].innerText.replace('₹', '').replace(/,/g, '').trim();
-                const price = parseFloat(priceText) || 0;
-                
-                const discInput = rows[i].cells[3].querySelector('input');
-                const disc = discInput ? (parseFloat(discInput.value) || 0) : 0;
-                
-                const net = Math.max(0, price - disc);
-                rows[i].querySelector('.net-col').innerText = '₹' + net.toLocaleString('en-IN');
+    setInterval(setLiveDateTime, 1000);
+</script>
 
-                gross += price;
-                totalDisc += disc;
-            }
-
-            const netPayable = Math.max(0, gross - totalDisc);
-
-            document.getElementById('sumGross').innerText = gross.toLocaleString('en-IN');
-            document.getElementById('sumDiscount').innerText = totalDisc.toLocaleString('en-IN');
-            document.getElementById('sumNet').innerText = netPayable.toLocaleString('en-IN');
-        }
-
-        // Function to download the invoice area as a JPG file
-        function downloadJPG() {
-            const element = document.getElementById('invoiceCaptureArea');
-            html2canvas(element, { scale: 2 }).then(canvas => {
-                const link = document.createElement('a');
-                link.download = 'Patel_Diagnostic_Invoice.jpg';
-                link.href = canvas.toDataURL('image/jpeg', 0.9);
-                link.click();
-            });
-        }
-    </script>
 </body>
 </html>
