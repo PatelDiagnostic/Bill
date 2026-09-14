@@ -427,7 +427,7 @@
             <!-- Test Search Bar -->
             <div class="table-controls no-print">
                 <div class="search-container">
-                    <input type="text" id="testSearch" placeholder="🔍 Type test name or code from master catalog to add test..." oninput="filterTests()">
+                    <input type="text" id="testSearch" placeholder="🔍 Type test name or code from master catalog to add test..." oninput="filterTests()" onfocus="filterTests()">
                     <div id="suggestions" class="suggestions"></div>
                 </div>
             </div>
@@ -1112,7 +1112,16 @@
                 const div = document.createElement('div');
                 div.className = 'suggestion-item';
                 div.innerHTML = `<strong>${test.code}</strong> - ${test.name} (MRP: ₹${test.price})`;
-                div.onclick = () => addTestToBill(test);
+                
+                // Bulletproof event binding for all touch/mobile and desktop devices
+                div.onmousedown = function(e) {
+                    e.preventDefault(); // Prevents layout shifting before click registers
+                    addTestToBill(test);
+                };
+                div.onclick = function() {
+                    addTestToBill(test);
+                };
+                
                 suggestionsBox.appendChild(div);
             });
         } else {
@@ -1121,29 +1130,40 @@
     }
 
     function addTestToBill(test) {
-        const exists = activeTests.find(t => t.code === test.code);
+        // Safe find for cross-browser compatibility
+        const exists = activeTests.some(t => t.code === test.code);
+        
         if (!exists) {
-            activeTests.push({ ...test, discount: 0.00 });
+            // Replaced object spread with explicit assignment to prevent ES6 syntax errors in older browsers
+            activeTests.push({
+                code: test.code,
+                name: test.name,
+                price: test.price,
+                discount: 0.00
+            });
             renderTable();
         }
+        
         document.getElementById('testSearch').value = '';
         document.getElementById('suggestions').style.display = 'none';
     }
 
     function calculateTotals() {
-        let total = 0;
+        let totalCharges = 0;
+        let totalTestDiscounts = 0;
         activeTests.forEach(t => {
-            total += (t.price - t.discount);
+            totalCharges += t.price;
+            totalTestDiscounts += t.discount;
         });
 
         const visiting = parseFloat(document.getElementById('visitingCharges').value) || 0;
         const discountExtra = parseFloat(document.getElementById('discountAmount').value) || 0;
         const paid = parseFloat(document.getElementById('paidAmount').value) || 0;
 
-        const net = total + visiting - discountExtra;
+        const net = totalCharges - totalTestDiscounts + visiting - discountExtra;
         const balance = net - paid;
 
-        document.getElementById('totalBillAmount').innerText = net.toFixed(2);
+        document.getElementById('totalBillAmount').innerText = totalCharges.toFixed(2);
         document.getElementById('netAmount').innerText = net.toFixed(2);
         document.getElementById('balanceAmount').innerText = balance.toFixed(2);
 
@@ -1167,6 +1187,18 @@
 
         return getWords(num).trim();
     }
+
+    // Global listener to hide suggestions if user taps outside the search box
+    document.addEventListener('mousedown', function(e) {
+        const searchInput = document.getElementById('testSearch');
+        const suggestionsBox = document.getElementById('suggestions');
+        
+        if (searchInput && suggestionsBox) {
+            if (e.target !== searchInput && !suggestionsBox.contains(e.target)) {
+                suggestionsBox.style.display = 'none';
+            }
+        }
+    });
 
     setInterval(setLiveDateTime, 1000);
 </script>
